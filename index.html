@@ -1127,9 +1127,14 @@
                 </a>
             </div>
 
-            <!-- Affichage du CV -->
-            <div class="mx-auto max-w-4xl rounded-xl sm:rounded-2xl overflow-hidden border border-dark-border shadow-[0_0_30px_rgba(0,0,0,0.5)] bg-white relative h-auto p-2 sm:p-4 md:p-8">
-                <img id="cv-image-display" src="Francais.jpg" alt="CV" class="w-full h-auto object-contain shadow-sm border border-slate-200">
+            <!-- Aperçu PDF du CV -->
+            <div class="mx-auto max-w-4xl rounded-xl sm:rounded-2xl overflow-hidden border border-dark-border shadow-[0_0_30px_rgba(0,0,0,0.5)] bg-dark-card relative">
+                <iframe
+                    id="cv-pdf-display"
+                    src="CV_Mathiam_TAYLOR_FR.pdf#toolbar=0&navpanes=0&view=FitH"
+                    title="CV Mathiam Taylor"
+                    class="w-full h-[650px] sm:h-[900px] md:h-[1080px] bg-white"
+                ></iframe>
             </div>
         </div>
     </section>
@@ -1272,17 +1277,17 @@
             activeBtn.classList.remove('text-slate-400', 'hover:text-white', 'text-slate-500', 'hover:text-slate-900');
             activeBtn.classList.add('bg-brand-pin', 'text-white');
 
-            const cvImg = document.getElementById('cv-image-display');
+            const cvPdf = document.getElementById('cv-pdf-display');
             const cvBtn = document.getElementById('cv-download-btn');
             
             if(lang === 'fr') {
-                cvImg.src = 'Francais.jpg';
+                cvPdf.src = 'CV_Mathiam_TAYLOR_FR.pdf#toolbar=0&navpanes=0&view=FitH';
                 cvBtn.href = 'CV_Mathiam_TAYLOR_FR.pdf';
             } else if (lang === 'en') {
-                cvImg.src = 'Anglais.jpg';
+                cvPdf.src = 'CV_Mathiam_TAYLOR_EN.pdf#toolbar=0&navpanes=0&view=FitH';
                 cvBtn.href = 'CV_Mathiam_TAYLOR_EN.pdf';
             } else if (lang === 'es') {
-                cvImg.src = 'Espagnol.jpg';
+                cvPdf.src = 'CV_Mathiam_TAYLOR_ES.pdf#toolbar=0&navpanes=0&view=FitH';
                 cvBtn.href = 'CV_Mathiam_TAYLOR_ES.pdf';
             }
         }
