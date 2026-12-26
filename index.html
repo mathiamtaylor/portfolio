@@ -2,7 +2,7 @@
 <html lang="fr" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Mathiam Taylor — Portfolio</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #0B0F19; }
+        body { font-family: 'Inter', sans-serif; background-color: #0B0F19; overflow-x: hidden; }
         h1, h2, h3, h4, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #0B0F19; }
@@ -75,31 +75,31 @@
     <div class="fixed inset-0 z-0 bg-grid opacity-30 pointer-events-none"></div>
 
     <header class="fixed top-0 z-50 w-full transition-colors duration-300 bg-white/80 backdrop-blur-lg border-b border-slate-200" id="main-header">
-        <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-            <a href="#" class="flex items-center gap-3 group relative z-50">
-                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-pin to-brand-blue text-sm font-black text-white shadow-[0_0_15px_rgba(16,185,129,0.3)] group-hover:scale-105 transition-transform duration-300">MT</span>
-                <span id="header-name" class="font-display font-extrabold tracking-tight text-slate-900 group-hover:text-brand-pin transition-colors">Mathiam Taylor</span>
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 py-3 sm:py-4">
+            <a href="#" class="flex items-center gap-2 sm:gap-3 group relative z-50">
+                <span class="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-pin to-brand-blue text-xs sm:text-sm font-black text-white shadow-[0_0_15px_rgba(16,185,129,0.3)] group-hover:scale-105 transition-transform duration-300">MT</span>
+                <span id="header-name" class="font-display font-extrabold tracking-tight text-slate-900 group-hover:text-brand-pin transition-colors text-sm sm:text-base">Mathiam Taylor</span>
             </a>
 
-            <div class="flex items-center gap-4 relative z-50">
+            <div class="flex items-center gap-3 sm:gap-4 relative z-50">
                 <div class="flex items-center gap-1 bg-slate-100 rounded-full p-1 border border-slate-200 shadow-inner" id="lang-switcher">
-                    <button onclick="switchLanguage('fr')" id="btn-fr" class="lang-btn px-2 py-1 text-[10px] font-bold rounded-full bg-brand-pin text-white transition">FR</button>
-                    <button onclick="switchLanguage('en')" id="btn-en" class="lang-btn px-2 py-1 text-[10px] font-bold rounded-full text-slate-500 hover:text-slate-900 transition">EN</button>
-                    <button onclick="switchLanguage('es')" id="btn-es" class="lang-btn px-2 py-1 text-[10px] font-bold rounded-full text-slate-500 hover:text-slate-900 transition">ES</button>
+                    <button onclick="switchLanguage('fr')" id="btn-fr" class="lang-btn px-2 py-1 text-[9px] sm:text-[10px] font-bold rounded-full bg-brand-pin text-white transition">FR</button>
+                    <button onclick="switchLanguage('en')" id="btn-en" class="lang-btn px-2 py-1 text-[9px] sm:text-[10px] font-bold rounded-full text-slate-500 hover:text-slate-900 transition">EN</button>
+                    <button onclick="switchLanguage('es')" id="btn-es" class="lang-btn px-2 py-1 text-[9px] sm:text-[10px] font-bold rounded-full text-slate-500 hover:text-slate-900 transition">ES</button>
                 </div>
                 
-                <button id="menu-btn" class="flex flex-col justify-center items-center h-10 w-10 rounded-xl hover:bg-slate-100 transition border border-slate-200 gap-1.5 focus:outline-none" aria-label="Menu">
-                    <span class="burger-line line-1 block h-0.5 w-5 bg-slate-700 rounded-full"></span>
-                    <span class="burger-line line-2 block h-0.5 w-5 bg-slate-700 rounded-full"></span>
-                    <span class="burger-line line-3 block h-0.5 w-5 bg-slate-700 rounded-full"></span>
+                <button id="menu-btn" class="flex flex-col justify-center items-center h-8 w-8 sm:h-10 sm:w-10 rounded-xl hover:bg-slate-100 transition border border-slate-200 gap-1 sm:gap-1.5 focus:outline-none" aria-label="Menu">
+                    <span class="burger-line line-1 block h-[2px] w-4 sm:w-5 bg-slate-700 rounded-full"></span>
+                    <span class="burger-line line-2 block h-[2px] w-4 sm:w-5 bg-slate-700 rounded-full"></span>
+                    <span class="burger-line line-3 block h-[2px] w-4 sm:w-5 bg-slate-700 rounded-full"></span>
                 </button>
             </div>
         </div>
         
         <!-- Menu Déroulant -->
-        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full border-b border-dark-border bg-dark-base/95 shadow-2xl backdrop-blur-xl transition-all">
-            <div class="mx-auto max-w-5xl px-6 py-8">
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center md:text-left">
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full border-b border-dark-border bg-dark-base/95 shadow-2xl backdrop-blur-xl transition-all max-h-[85vh] overflow-y-auto">
+            <div class="mx-auto max-w-5xl px-4 sm:px-6 py-6 sm:py-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-center md:text-left">
                     <a href="#about" class="mobile-link group block p-3 rounded-xl hover:bg-dark-card/50 transition border border-transparent hover:border-dark-border">
                         <i class="fa-solid fa-user text-brand-pin mb-2 text-xl block md:inline md:mr-2 md:mb-0 group-hover:scale-110 transition-transform"></i>
                         <span class="text-sm font-semibold text-slate-300 group-hover:text-white transition block md:inline"><span class="lang-fr">À propos</span><span class="lang-en hidden">About</span><span class="lang-es hidden">Sobre mí</span></span>
@@ -125,7 +125,7 @@
                         <span class="text-sm font-semibold text-slate-300 group-hover:text-white transition block md:inline"><span class="lang-fr">Projet pro</span><span class="lang-en hidden">Career Plan</span><span class="lang-es hidden">Proyecto</span></span>
                     </a>
                     <a href="#cv" class="mobile-link group block p-3 rounded-xl hover:bg-dark-card/50 transition border border-transparent hover:border-dark-border">
-                        <i class="fa-solid fa-file-pdf text-red-400 mb-2 text-xl block md:inline md:mr-2 md:mb-0 group-hover:scale-110 transition-transform"></i>
+                        <i class="fa-solid fa-file-image text-red-400 mb-2 text-xl block md:inline md:mr-2 md:mb-0 group-hover:scale-110 transition-transform"></i>
                         <span class="text-sm font-semibold text-slate-300 group-hover:text-white transition block md:inline"><span class="lang-fr">Mon CV</span><span class="lang-en hidden">Resume</span><span class="lang-es hidden">Mi CV</span></span>
                     </a>
                     <a href="#contact" class="mobile-link group block p-3 rounded-xl bg-brand-pin/10 hover:bg-brand-pin border border-brand-pin/30 hover:border-brand-pin transition">
@@ -137,12 +137,11 @@
         </div>
     </header>
 
-    <section class="relative min-h-[95vh] bg-[#f8fafc] text-slate-900 flex items-center pt-24 pb-16 z-20 overflow-hidden rounded-b-[3rem] shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
+    <section class="relative min-h-[95vh] bg-[#f8fafc] text-slate-900 flex items-center pt-24 pb-16 z-20 overflow-hidden rounded-b-[2rem] sm:rounded-b-[3rem] shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
         
-        <!-- Light grid background -->
         <div class="absolute inset-0 z-0 light-bg-grid opacity-60 pointer-events-none"></div>
 
-        <!-- Mots-clés flottants (Light Theme) -->
+        <!-- Mots-clés flottants -->
         <a href="#competences" class="absolute top-[20%] left-[3%] light-glass-card px-4 py-2 rounded-full hidden lg:flex items-center gap-2 float-slow text-[11px] font-bold text-brand-pin hover:bg-brand-pin hover:text-white transition-all duration-300 z-10">
             <i class="fa-solid fa-bullseye"></i> 
             <span class="lang-fr">Marketing</span><span class="lang-en hidden">Marketing</span><span class="lang-es hidden">Marketing</span>
@@ -164,105 +163,102 @@
             <span class="lang-fr">Découverte</span><span class="lang-en hidden">Discovery</span><span class="lang-es hidden">Descubrimiento</span>
         </a>
 
-        <!-- Conteneur principal: Texte à gauche, Bento à droite -->
-        <div class="mx-auto max-w-7xl px-6 w-full grid lg:grid-cols-12 gap-10 items-center relative z-10">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 w-full grid lg:grid-cols-12 gap-8 sm:gap-10 items-center relative z-10">
             
-            <!-- Colonne Gauche : Texte & Logos -->
+            <!-- Colonne Gauche : Texte -->
             <div class="lg:col-span-7 flex flex-col items-start text-left">
-                <span class="inline-flex items-center gap-2 rounded-full border border-brand-pin bg-brand-pin/10 px-4 py-1.5 text-[11px] font-bold tracking-wider text-brand-pin mb-6 shadow-sm">
-                    <span class="h-2 w-2 rounded-full bg-brand-pin animate-pulse"></span>
+                <span class="inline-flex items-center gap-2 rounded-full border border-brand-pin bg-brand-pin/10 px-3 sm:px-4 py-1.5 text-[10px] sm:text-[11px] font-bold tracking-wider text-brand-pin mb-6 shadow-sm">
+                    <span class="h-2 w-2 rounded-full bg-brand-pin animate-pulse shrink-0"></span>
                     <span class="lang-fr">Disponible à partir de septembre 2027</span>
                     <span class="lang-en hidden">Available from September 2027</span>
                     <span class="lang-es hidden">Disponible desde septiembre de 2027</span>
                 </span>
 
-                <h1 class="text-6xl font-black tracking-tight sm:text-7xl lg:text-8xl text-slate-900 leading-none mb-6">
-                    Mathiam <span class="bg-gradient-to-r from-brand-pin to-brand-blue bg-clip-text text-transparent">Taylor</span>
+                <!-- Typographie responsive pour éviter les débordements sur petits écrans -->
+                <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight text-slate-900 leading-[1.1] sm:leading-none mb-4 sm:mb-6">
+                    Mathiam <br class="block sm:hidden"><span class="bg-gradient-to-r from-brand-pin to-brand-blue bg-clip-text text-transparent">Taylor</span>
                 </h1>
                 
                 <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl font-medium">
                     <span class="lang-fr">
-                        Actuellement en troisième année de BUT Techniques de Commercialisation à Bordeaux (Parcours Marketing Digital, E-Business et Entrepreneuriat) et en alternance à l’Office de Tourisme du Pays Tarusate, je suis continuellement en quête de nouvelles opportunités professionnelles. Compétiteur dans l'âme, ma pratique du sport de haut niveau forge au quotidien une détermination et une rigueur à toute épreuve que je mets directement au service de mes projets.
+                        Actuellement en année d'échange à la Universidad de Lima dans le cadre d'un Diplôme Universitaire d'Études Technologiques Internationales à l'Université de Bordeaux, je suis diplômé d'un BUT Techniques de Commercialisation, Parcours Marketing Digital, E-Business et Entrepreneuriat, à l'IUT de Bordeaux. Compétiteur dans l'âme, ma pratique du sport de haut niveau ainsi que mon expérience à l'international forgent au quotidien une détermination, une rigueur et une adaptabilité à toute épreuve que je mets directement au service de mes projets.
                     </span>
                     <span class="lang-en hidden">
-                        Currently in my third year of a Bachelor's in Business and Marketing in Bordeaux (Digital Marketing, E-Business, and Entrepreneurship track) and doing a work-study program at the Pays Tarusate Tourist Office, I am continuously looking for new professional opportunities. A competitor at heart, my practice of high-level sports forges an unwavering determination and rigor on a daily basis that I put directly at the service of my projects.
+                        Currently on an exchange year at the Universidad de Lima as part of an International Technological University Diploma from the University of Bordeaux, I graduated with a Bachelor's in Business and Marketing (BUT TC), specializing in Digital Marketing, E-Business, and Entrepreneurship, from the IUT of Bordeaux. A competitor at heart, my high-level sports practice and international experience forge daily an unfailing determination, rigor, and adaptability that I directly put to work in my projects.
                     </span>
                     <span class="lang-es hidden">
-                        Actualmente en mi tercer año de Grado en Comercialización en Burdeos (especialidad en Marketing Digital, E-Business y Emprendimiento) y en alternancia en la Oficina de Turismo del Pays Tarusate, estoy continuamente en busca de nuevas oportunidades profesionales. Competidor de corazón, mi práctica de deporte de alto nivel forja a diario una determinación y un rigor inquebrantables que pongo directamente al servicio de mis proyectos.
+                        Actualmente en un año de intercambio en la Universidad de Lima como parte de un Diploma Universitario de Estudios Tecnológicos Internacionales de la Universidad de Burdeos, soy graduado en Técnicas de Comercialización (BUT TC), especialidad en Marketing Digital, E-Business y Emprendimiento, del IUT de Burdeos. Competidor de corazón, mi práctica de deporte de alto nivel y mi experiencia internacional forjan a diario una determinación, un rigor y una adaptabilidad inquebrantables que pongo directamente al servicio de mis proyectos.
                     </span>
                 </p>
 
-                <div class="flex flex-wrap items-center gap-8 sm:gap-12 mt-10">
-                    <img src="ot.png" alt="Office de Tourisme du Pays Tarusate" class="h-16 sm:h-20 object-contain opacity-90 hover:opacity-100 transition-transform hover:scale-105">
-                    <img src="tcbdx.png" alt="Tech de Co Bordeaux" class="h-14 sm:h-16 object-contain opacity-90 hover:opacity-100 transition-transform hover:scale-105">
+                <div class="flex flex-wrap items-center gap-6 sm:gap-12 mt-8 sm:mt-10">
+                    <img src="ulima.png" alt="Universidad de Lima" class="h-12 sm:h-16 md:h-20 object-contain opacity-90 hover:opacity-100 transition-transform hover:scale-105">
+                    <img src="tcbdx.png" alt="Tech de Co Bordeaux" class="h-10 sm:h-14 md:h-16 object-contain opacity-90 hover:opacity-100 transition-transform hover:scale-105">
                 </div>
             </div>
 
-            <!-- Colonne Droite : Collage Bento (Photos) -->
-            <div class="lg:col-span-5 w-full grid grid-cols-2 grid-rows-2 gap-4 h-[350px] sm:h-[400px] mt-8 lg:mt-0 relative">
-                <!-- Top Left: NYC -->
-                <div class="rounded-3xl overflow-hidden shadow-md group">
-                    <img src="nyc.png" alt="NYC" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <!-- Colonne Droite : Bento Grid -->
+            <!-- Hauteur ajustée pour mobile : h-[280px] au lieu de 350px -->
+            <div class="lg:col-span-5 w-full grid grid-cols-2 grid-rows-2 gap-3 sm:gap-4 h-[280px] sm:h-[400px] mt-8 lg:mt-0 relative">
+                <div class="rounded-2xl sm:rounded-3xl overflow-hidden shadow-md group">
+                    <img src="vicha.png" alt="Vicha" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 </div>
-                <!-- Right: Main Portrait (spans 2 rows) -->
-                <div class="row-span-2 rounded-3xl overflow-hidden shadow-xl group border-4 border-white">
+                <div class="row-span-2 rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl group border-2 sm:border-4 border-white">
                     <img src="IMG_4191.jpeg" alt="Mathiam Taylor" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
                 </div>
-                <!-- Bottom Left: 42 -->
-                <div class="rounded-3xl overflow-hidden shadow-md group">
+                <div class="rounded-2xl sm:rounded-3xl overflow-hidden shadow-md group">
                     <img src="42.png" alt="Sport" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 </div>
             </div>
 
         </div>
 
-        <!-- Bouton Découvrir -->
-        <a href="#about" class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-slate-400 hover:text-brand-pin transition-colors cursor-pointer z-20">
+        <a href="#about" class="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-slate-400 hover:text-brand-pin transition-colors cursor-pointer z-20">
             <span class="text-[9px] font-bold uppercase tracking-widest"><span class="lang-fr">Découvrir</span><span class="lang-en hidden">Discover</span><span class="lang-es hidden">Descubrir</span></span>
-            <div class="h-7 w-4 rounded-full border-2 border-current flex justify-center pt-1">
+            <div class="h-6 w-3.5 sm:h-7 sm:w-4 rounded-full border-2 border-current flex justify-center pt-1">
                 <div class="h-1 w-1 rounded-full bg-current animate-bounce"></div>
             </div>
         </a>
     </section>
 
-    <section id="about" class="py-32 relative z-10">
-        <div class="mx-auto max-w-7xl px-6">
-            <div class="mb-12">
-                <span class="text-xs font-black uppercase tracking-widest text-brand-pin flex items-center gap-2">
-                    <span class="w-8 h-px bg-brand-pin"></span> 01 — <span class="lang-fr">Présentation</span><span class="lang-en hidden">About me</span><span class="lang-es hidden">Presentación</span>
+    <section id="about" class="py-16 sm:py-24 lg:py-32 relative z-10">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+            <div class="mb-10 sm:mb-12">
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-widest text-brand-pin flex items-center gap-2">
+                    <span class="w-6 sm:w-8 h-px bg-brand-pin"></span> 01 — <span class="lang-fr">Présentation</span><span class="lang-en hidden">About me</span><span class="lang-es hidden">Presentación</span>
                 </span>
-                <h2 class="text-3xl font-black text-white mt-4 sm:text-4xl">
+                <h2 class="text-2xl font-black text-white mt-3 sm:mt-4 sm:text-4xl">
                     <span class="lang-fr">Mon profil et mon parcours</span>
                     <span class="lang-en hidden">My profile and background</span>
                     <span class="lang-es hidden">Mi perfil y trayectoria</span>
                 </h2>
             </div>
 
-            <div class="grid gap-16 lg:grid-cols-12 items-center">
+            <div class="grid gap-12 lg:gap-16 lg:grid-cols-12 items-center">
                 <div class="lg:col-span-5 flex flex-col items-center gap-6">
-                    <div class="relative w-64 h-80 sm:w-80 sm:h-96 group">
+                    <div class="relative w-56 h-72 sm:w-80 sm:h-96 group">
                         <div class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-brand-pin via-brand-blue to-brand-ochre opacity-30 blur transition duration-1000 group-hover:opacity-70 group-hover:duration-200"></div>
-                        <img class="relative rounded-3xl border border-dark-border object-cover w-full h-full shadow-2xl" alt="Mathiam Taylor" src="IMG_4191.jpeg">
+                        <img class="relative rounded-3xl border border-dark-border object-cover w-full h-full shadow-2xl" alt="Mathiam Taylor" src="micro.png">
                     </div>
                 </div>
 
-                <div class="lg:col-span-7 space-y-8">
-                    <div class="glass-card p-6 md:p-8 rounded-2xl border-l-4 border-l-brand-pin">
-                        <p class="text-base leading-relaxed text-slate-200 sm:text-lg">
-                            <span class="lang-fr">Mon parcours en BUT Techniques de Commercialisation m'a permis de développer une grande polyvalence dans différents domaines tels que le marketing, la vente et la négociation ou encore la conduite de projets digitaux. Ce qui m’anime dans ma vie professionnelle, c'est la diversité des missions qui me sont confiées, j’aime mettre à profit mes compétences variées allant de la vente ou de la négociation à la création de supports digitaux.</span>
-                            <span class="lang-en hidden">My academic path in a Bachelor's in Business and Marketing has allowed me to develop great versatility in various fields such as marketing, sales, negotiation, and digital project management. What drives me in my professional life is the diversity of missions entrusted to me. I love leveraging my varied skills ranging from sales and negotiation to the creation of digital materials.</span>
-                            <span class="lang-es hidden">Mi trayectoria en el Grado de Comercialización me ha permitido desarrollar una gran polivalencia en diversos dominios como el marketing, las ventas, la negociación o la gestión de proyectos digitales. Lo que me motiva en mi vida profesional es la diversidad de las misiones que se me confían. Me encanta aprovechar mis variadas habilidades, desde las ventas y la negociación hasta la creación de soportes digitales.</span>
+                <div class="lg:col-span-7 space-y-6 sm:space-y-8">
+                    <div class="glass-card p-5 sm:p-6 md:p-8 rounded-2xl border-l-4 border-l-brand-pin">
+                        <p class="text-sm sm:text-base leading-relaxed text-slate-200 sm:text-lg">
+                            <span class="lang-fr">Mon parcours en BUT Techniques de Commercialisation m'a permis de développer une grande polyvalence dans différents domaines tels que le marketing, la vente et la négociation ou encore la conduite de projets digitaux. Mon année d'échange à la Universidad de Lima est venue enrichir cette polyvalence d'une dimension interculturelle, en me confrontant à de nouvelles méthodes de travail et à un contexte professionnel différent. Ce qui m'anime dans ma vie professionnelle, c'est la diversité des missions qui me sont confiées, j'aime mettre à profit mes compétences variées allant de la vente ou de la négociation à la création de supports digitaux.</span>
+                            <span class="lang-en hidden">My academic path in a Bachelor's in Business and Marketing has allowed me to develop great versatility in various fields such as marketing, sales, negotiation, and digital project management. My exchange year at the Universidad de Lima has enriched this versatility with an intercultural dimension, confronting me with new working methods and a different professional context. What drives me in my professional life is the diversity of missions entrusted to me; I love leveraging my varied skills ranging from sales and negotiation to the creation of digital materials.</span>
+                            <span class="lang-es hidden">Mi trayectoria en el Grado de Comercialización me ha permitido desarrollar una gran polivalencia en diversos dominios como el marketing, las ventas, la negociación o la gestión de proyectos digitales. Mi año de intercambio en la Universidad de Lima ha enriquecido esta polivalencia con una dimensión intercultural, enfrentándome a nuevos métodos de trabajo y a un contexto profesional diferente. Lo que me motiva en mi vida profesional es la diversidad de las misiones que se me confían; me encanta aprovechar mis variadas habilidades, desde las ventas y la negociación hasta la creación de soportes digitales.</span>
                         </p>
                     </div>
                     
                     <div class="space-y-3 pl-4 border-l border-dark-border">
-                        <h3 class="text-xl font-bold text-white">
+                        <h3 class="text-lg sm:text-xl font-bold text-white">
                             <span class="lang-fr">Tourné vers le marketing et la gestion de projet</span>
                             <span class="lang-en hidden">Oriented towards marketing and project management</span>
                             <span class="lang-es hidden">Orientado hacia el marketing y la gestión de proyectos</span>
                         </h3>
-                        <p class="text-base leading-relaxed text-slate-400">
-                            <span class="lang-fr">J'aime découvrir de nouvelles méthodes de travail et de nouveaux environnements. Cet état d’esprit est directement traduit à travers mes expériences allant d’un stage en tant que conseiller chez SPORT 2000 à mon poste de Responsable Marketing et Communication à l’Office de Tourisme du Pays Tarusate, en passant par un stage en Allemagne en tant que Community Manager dans un club de badminton.</span>
+                        <p class="text-sm sm:text-base leading-relaxed text-slate-400">
+                            <span class="lang-fr">J'aime découvrir de nouvelles méthodes de travail et de nouveaux environnements. Cet état d'esprit est directement traduit à travers mes expériences allant d'un stage en tant que conseiller chez SPORT 2000 à mon poste de Responsable Marketing et Communication à l'Office de Tourisme du Pays Tarusate, en passant par un stage en Allemagne en tant que Community Manager dans un club de badminton.</span>
                             <span class="lang-en hidden">I love discovering new working methods and environments. This mindset is directly reflected through my experiences: from an internship as an advisor at SPORT 2000 to my position as Marketing and Communications Manager at the Pays Tarusate Tourist Office, including an internship in Germany as a Community Manager in a badminton club.</span>
                             <span class="lang-es hidden">Me encanta descubrir nuevos métodos de trabajo y nuevos entornos. Esta mentalidad se refleja directamente a través de mis experiencias: desde unas prácticas como asesor en SPORT 2000 hasta mi puesto de Responsable de Marketing y Comunicación en la Oficina de Turismo del Pays Tarusate, pasando por unas prácticas en Alemania como Community Manager en un club de bádminton.</span>
                         </p>
@@ -272,40 +268,42 @@
         </div>
     </section>
 
-    <section id="competences" class="py-24 relative z-10 border-t border-dark-border/20 bg-dark-card/10">
-        <div class="mx-auto max-w-7xl px-6">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+    <section id="competences" class="py-16 sm:py-24 relative z-10 border-t border-dark-border/20 bg-dark-card/10">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-6">
                 <div>
-                    <span class="text-xs font-black uppercase tracking-widest text-brand-pin flex items-center gap-2">
-                        <span class="w-8 h-px bg-brand-pin"></span> 02 — <span class="lang-fr">Mes compétences</span><span class="lang-en hidden">Skills</span><span class="lang-es hidden">Mis competencias</span>
+                    <span class="text-[10px] sm:text-xs font-black uppercase tracking-widest text-brand-pin flex items-center gap-2">
+                        <span class="w-6 sm:w-8 h-px bg-brand-pin"></span> 02 — <span class="lang-fr">Mes compétences</span><span class="lang-en hidden">Skills</span><span class="lang-es hidden">Mis competencias</span>
                     </span>
-                    <h2 class="text-3xl font-black text-white mt-4 sm:text-4xl">
+                    <h2 class="text-2xl font-black text-white mt-3 sm:mt-4 sm:text-4xl">
                         <span class="lang-fr">Ce que je sais faire</span><span class="lang-en hidden">What I can do</span><span class="lang-es hidden">Lo que sé hacer</span>
                     </h2>
                 </div>
-                <div class="flex flex-wrap gap-2">
-                    <button onclick="switchTab('tab-a')" id="btn-tab-a" class="tab-btn active px-4 py-2.5 rounded-xl text-xs font-bold border border-brand-pin bg-brand-pin/15 text-brand-pin transition hover:bg-brand-pin/20">
+                <!-- Onglets responsifs avec flex-wrap -->
+                <div class="flex flex-wrap gap-2 sm:gap-2">
+                    <button onclick="switchTab('tab-a')" id="btn-tab-a" class="tab-btn active px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-bold border border-brand-pin bg-brand-pin/15 text-brand-pin transition hover:bg-brand-pin/20 flex-grow sm:flex-grow-0 text-center justify-center">
                         <span class="lang-fr">Marketing</span><span class="lang-en hidden">Marketing</span><span class="lang-es hidden">Marketing</span>
                     </button>
-                    <button onclick="switchTab('tab-b')" id="btn-tab-b" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-bold border border-dark-border bg-dark-card/50 text-slate-400 hover:text-white transition hover:bg-dark-card">
+                    <button onclick="switchTab('tab-b')" id="btn-tab-b" class="tab-btn px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-bold border border-dark-border bg-dark-card/50 text-slate-400 hover:text-white transition hover:bg-dark-card flex-grow sm:flex-grow-0 text-center justify-center">
                         <span class="lang-fr">Communication</span><span class="lang-en hidden">Communication</span><span class="lang-es hidden">Comunicación</span>
                     </button>
-                    <button onclick="switchTab('tab-c')" id="btn-tab-c" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-bold border border-dark-border bg-dark-card/50 text-slate-400 hover:text-white transition hover:bg-dark-card">
-                        <span class="lang-fr">Vente et négociation</span><span class="lang-en hidden">Sales & Negotiation</span><span class="lang-es hidden">Ventas y negociación</span>
+                    <button onclick="switchTab('tab-c')" id="btn-tab-c" class="tab-btn px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-bold border border-dark-border bg-dark-card/50 text-slate-400 hover:text-white transition hover:bg-dark-card flex-grow sm:flex-grow-0 text-center justify-center">
+                        <span class="lang-fr">Vente</span><span class="lang-en hidden">Sales</span><span class="lang-es hidden">Ventas</span>
                     </button>
-                    <button onclick="switchTab('tab-d')" id="btn-tab-d" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-bold border border-dark-border bg-dark-card/50 text-slate-400 hover:text-white transition hover:bg-dark-card">
-                        <span class="lang-fr">Gestion de projet</span><span class="lang-en hidden">Project Mgt</span><span class="lang-es hidden">Gestión</span>
+                    <button onclick="switchTab('tab-d')" id="btn-tab-d" class="tab-btn px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-bold border border-dark-border bg-dark-card/50 text-slate-400 hover:text-white transition hover:bg-dark-card flex-grow sm:flex-grow-0 text-center justify-center">
+                        <span class="lang-fr">Projet</span><span class="lang-en hidden">Project</span><span class="lang-es hidden">Gestión</span>
                     </button>
-                    <button onclick="switchTab('tab-e')" id="btn-tab-e" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-bold border border-dark-border bg-dark-card/50 text-slate-400 hover:text-white transition hover:bg-dark-card">
+                    <button onclick="switchTab('tab-e')" id="btn-tab-e" class="tab-btn px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-bold border border-dark-border bg-dark-card/50 text-slate-400 hover:text-white transition hover:bg-dark-card flex-grow sm:flex-grow-0 text-center justify-center">
                         <span class="lang-fr">Langues</span><span class="lang-en hidden">Languages</span><span class="lang-es hidden">Idiomas</span>
                     </button>
                 </div>
             </div>
             
-            <div id="tab-a" class="tab-content grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                <div class="glass-card flex flex-col justify-between rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1">
+            <!-- Contenu Tab A -->
+            <div id="tab-a" class="tab-content grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <div class="glass-card flex flex-col justify-between rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1">
                     <div>
-                        <h3 class="text-lg font-bold text-white mb-2">
+                        <h3 class="text-base sm:text-lg font-bold text-white mb-2">
                             <span class="lang-fr">Audit stratégique</span><span class="lang-en hidden">Strategic Audit</span><span class="lang-es hidden">Auditoría estratégica</span>
                         </h3>
                         <p class="text-xs text-slate-400 leading-relaxed">
@@ -314,16 +312,16 @@
                             <span class="lang-es hidden">Análisis completo de un ecosistema web y redes sociales para identificar áreas de mejora.</span>
                         </p>
                     </div>
-                    <div class="mt-6 rounded-xl bg-dark-base border border-dark-border/60 p-4">
+                    <div class="mt-5 sm:mt-6 rounded-xl bg-dark-base border border-dark-border/60 p-3 sm:p-4">
                         <p class="text-[10px] font-bold text-brand-pin mb-1">Thermes de Saubusse</p>
                         <p class="text-[10px] text-slate-400 flex flex-wrap gap-2">
                             <span class="bg-dark-card px-2 py-1 rounded border border-dark-border"><i class="fa-solid fa-wrench mr-1"></i> Meta Business Suite</span>
                         </p>
                     </div>
                 </div>
-                <div class="glass-card flex flex-col justify-between rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1">
+                <div class="glass-card flex flex-col justify-between rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1">
                     <div>
-                        <h3 class="text-lg font-bold text-white mb-2">
+                        <h3 class="text-base sm:text-lg font-bold text-white mb-2">
                             <span class="lang-fr">Campagnes d'e-mailing</span><span class="lang-en hidden">Email Campaigns</span><span class="lang-es hidden">Campañas de e-mailing</span>
                         </h3>
                         <p class="text-xs text-slate-400 leading-relaxed">
@@ -332,16 +330,16 @@
                             <span class="lang-es hidden">Creación de newsletters, segmentación de bases de contactos y análisis de envíos.</span>
                         </p>
                     </div>
-                    <div class="mt-6 rounded-xl bg-dark-base border border-dark-border/60 p-4">
+                    <div class="mt-5 sm:mt-6 rounded-xl bg-dark-base border border-dark-border/60 p-3 sm:p-4">
                         <p class="text-[10px] font-bold text-brand-pin mb-1">Office de Tourisme du Pays Tarusate</p>
                         <p class="text-[10px] text-slate-400 flex flex-wrap gap-2">
                             <span class="bg-dark-card px-2 py-1 rounded border border-dark-border"><i class="fa-solid fa-wrench mr-1"></i> Brevo</span>
                         </p>
                     </div>
                 </div>
-                <div class="glass-card flex flex-col justify-between rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1">
+                <div class="glass-card flex flex-col justify-between rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1">
                     <div>
-                        <h3 class="text-lg font-bold text-white mb-2">
+                        <h3 class="text-base sm:text-lg font-bold text-white mb-2">
                             <span class="lang-fr">Création de site web et optimisation du trafic</span><span class="lang-en hidden">Website Creation & Traffic Optimization</span><span class="lang-es hidden">Creación de sitios web y optimización</span>
                         </h3>
                         <p class="text-xs text-slate-400 leading-relaxed">
@@ -350,7 +348,7 @@
                             <span class="lang-es hidden">Diseño de sitios web y mejora del posicionamiento en buscadores (SEO).</span>
                         </p>
                     </div>
-                    <div class="mt-6 rounded-xl bg-dark-base border border-dark-border/60 p-4">
+                    <div class="mt-5 sm:mt-6 rounded-xl bg-dark-base border border-dark-border/60 p-3 sm:p-4">
                         <p class="text-[10px] font-bold text-brand-pin mb-1">BUT Techniques de Commercialisation</p>
                         <p class="text-[10px] text-slate-400 flex flex-wrap gap-2">
                             <span class="bg-dark-card px-2 py-1 rounded border border-dark-border"><i class="fa-solid fa-wrench mr-1"></i> WordPress</span>
@@ -359,10 +357,11 @@
                 </div>
             </div>
 
-            <div id="tab-b" class="tab-content hidden grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                <div class="glass-card flex flex-col justify-between rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1">
+            <!-- Contenu Tab B, C, D, E (Structure identique avec paddings ajustés) -->
+            <div id="tab-b" class="tab-content hidden grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <div class="glass-card flex flex-col justify-between rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1">
                     <div>
-                        <h3 class="text-lg font-bold text-white mb-2">
+                        <h3 class="text-base sm:text-lg font-bold text-white mb-2">
                             <span class="lang-fr">Animation de réseaux sociaux</span><span class="lang-en hidden">Social Media Management</span><span class="lang-es hidden">Gestión de redes sociales</span>
                         </h3>
                         <p class="text-xs text-slate-400 leading-relaxed">
@@ -371,7 +370,7 @@
                             <span class="lang-es hidden">Creación de contenidos, programación y moderación, incluso en idiomas extranjeros.</span>
                         </p>
                     </div>
-                    <div class="mt-6 rounded-xl bg-dark-base border border-dark-border/60 p-4">
+                    <div class="mt-5 sm:mt-6 rounded-xl bg-dark-base border border-dark-border/60 p-3 sm:p-4">
                         <p class="text-[10px] font-bold text-brand-blue mb-1">BSC Unna & Office de Tourisme</p>
                         <p class="text-[10px] text-slate-400 flex flex-wrap gap-2">
                             <span class="bg-dark-card px-2 py-1 rounded border border-dark-border"><i class="fa-solid fa-wrench mr-1"></i> Meta Business Suite</span>
@@ -379,9 +378,9 @@
                         </p>
                     </div>
                 </div>
-                <div class="glass-card flex flex-col justify-between rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1">
+                <div class="glass-card flex flex-col justify-between rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1">
                     <div>
-                        <h3 class="text-lg font-bold text-white mb-2">
+                        <h3 class="text-base sm:text-lg font-bold text-white mb-2">
                             <span class="lang-fr">Création de plan de communication</span><span class="lang-en hidden">Communication Plan</span><span class="lang-es hidden">Plan de comunicación</span>
                         </h3>
                         <p class="text-xs text-slate-400 leading-relaxed">
@@ -390,7 +389,7 @@
                             <span class="lang-es hidden">Elaboración de calendarios editoriales y coordinación de acciones multicanal.</span>
                         </p>
                     </div>
-                    <div class="mt-6 rounded-xl bg-dark-base border border-dark-border/60 p-4">
+                    <div class="mt-5 sm:mt-6 rounded-xl bg-dark-base border border-dark-border/60 p-3 sm:p-4">
                         <p class="text-[10px] font-bold text-brand-blue mb-1">Office de Tourisme du Pays Tarusate</p>
                         <p class="text-[10px] text-slate-400 flex flex-wrap gap-2">
                             <span class="bg-dark-card px-2 py-1 rounded border border-dark-border"><i class="fa-solid fa-wrench mr-1"></i> Trello</span>
@@ -398,9 +397,9 @@
                         </p>
                     </div>
                 </div>
-                <div class="glass-card flex flex-col justify-between rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1">
+                <div class="glass-card flex flex-col justify-between rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1">
                     <div>
-                        <h3 class="text-lg font-bold text-white mb-2">
+                        <h3 class="text-base sm:text-lg font-bold text-white mb-2">
                             <span class="lang-fr">Création de supports graphiques</span><span class="lang-en hidden">Graphic Design</span><span class="lang-es hidden">Diseño Gráfico</span>
                         </h3>
                         <p class="text-xs text-slate-400 leading-relaxed">
@@ -409,7 +408,7 @@
                             <span class="lang-es hidden">Creación de visuales profesionales, carteles de eventos y documentos de presentación.</span>
                         </p>
                     </div>
-                    <div class="mt-6 rounded-xl bg-dark-base border border-dark-border/60 p-4">
+                    <div class="mt-5 sm:mt-6 rounded-xl bg-dark-base border border-dark-border/60 p-3 sm:p-4">
                         <p class="text-[10px] font-bold text-brand-blue mb-1">Missions variées</p>
                         <p class="text-[10px] text-slate-400 flex flex-wrap gap-2">
                             <span class="bg-dark-card px-2 py-1 rounded border border-dark-border"><i class="fa-solid fa-wrench mr-1"></i> Canva</span>
@@ -419,10 +418,10 @@
                 </div>
             </div>
 
-            <div id="tab-c" class="tab-content hidden grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                <div class="glass-card flex flex-col justify-between rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1">
+            <div id="tab-c" class="tab-content hidden grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <div class="glass-card flex flex-col justify-between rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1">
                     <div>
-                        <h3 class="text-lg font-bold text-white mb-2">
+                        <h3 class="text-base sm:text-lg font-bold text-white mb-2">
                             <span class="lang-fr">Accueil et relation client</span><span class="lang-en hidden">Customer Relations</span><span class="lang-es hidden">Atención al cliente</span>
                         </h3>
                         <p class="text-xs text-slate-400 leading-relaxed">
@@ -431,13 +430,13 @@
                             <span class="lang-es hidden">Atención de visitantes, escucha activa y orientación en entornos exigentes.</span>
                         </p>
                     </div>
-                    <div class="mt-6 rounded-xl bg-dark-base border border-dark-border/60 p-4">
+                    <div class="mt-5 sm:mt-6 rounded-xl bg-dark-base border border-dark-border/60 p-3 sm:p-4">
                         <p class="text-[10px] font-bold text-brand-pin">Crédit Agricole</p>
                     </div>
                 </div>
-                <div class="glass-card flex flex-col justify-between rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1">
+                <div class="glass-card flex flex-col justify-between rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1">
                     <div>
-                        <h3 class="text-lg font-bold text-white mb-2">
+                        <h3 class="text-base sm:text-lg font-bold text-white mb-2">
                             <span class="lang-fr">Vente et conseil</span><span class="lang-en hidden">Sales and Consulting</span><span class="lang-es hidden">Ventas y asesoramiento</span>
                         </h3>
                         <p class="text-xs text-slate-400 leading-relaxed">
@@ -446,13 +445,13 @@
                             <span class="lang-es hidden">Análisis detallado de necesidades en tienda para formular recomendaciones adaptadas.</span>
                         </p>
                     </div>
-                    <div class="mt-6 rounded-xl bg-dark-base border border-dark-border/60 p-4">
+                    <div class="mt-5 sm:mt-6 rounded-xl bg-dark-base border border-dark-border/60 p-3 sm:p-4">
                         <p class="text-[10px] font-bold text-brand-pin">SPORT 2000</p>
                     </div>
                 </div>
-                <div class="glass-card flex flex-col justify-between rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1">
+                <div class="glass-card flex flex-col justify-between rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1">
                     <div>
-                        <h3 class="text-lg font-bold text-white mb-2">
+                        <h3 class="text-base sm:text-lg font-bold text-white mb-2">
                             <span class="lang-fr">Négociation et prospection</span><span class="lang-en hidden">Negotiation & Prospecting</span><span class="lang-es hidden">Negociación y prospección</span>
                         </h3>
                         <p class="text-xs text-slate-400 leading-relaxed">
@@ -461,16 +460,16 @@
                             <span class="lang-es hidden">Técnicas de aproximación comercial aplicadas en proyectos universitarios.</span>
                         </p>
                     </div>
-                    <div class="mt-6 rounded-xl bg-dark-base border border-dark-border/60 p-4">
+                    <div class="mt-5 sm:mt-6 rounded-xl bg-dark-base border border-dark-border/60 p-3 sm:p-4">
                         <p class="text-[10px] font-bold text-brand-pin">BUT Techniques de Commercialisation</p>
                     </div>
                 </div>
             </div>
 
-            <div id="tab-d" class="tab-content hidden grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                <div class="glass-card flex flex-col justify-between rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1">
+            <div id="tab-d" class="tab-content hidden grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <div class="glass-card flex flex-col justify-between rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1">
                     <div>
-                        <h3 class="text-lg font-bold text-white mb-2">
+                        <h3 class="text-base sm:text-lg font-bold text-white mb-2">
                             <span class="lang-fr">Événementiel</span><span class="lang-en hidden">Event Management</span><span class="lang-es hidden">Gestión de eventos</span>
                         </h3>
                         <p class="text-xs text-slate-400 leading-relaxed">
@@ -479,13 +478,13 @@
                             <span class="lang-es hidden">Organización, logística y promoción de eventos locales (Mercados de Navidad, Course Landaise, eventos festivos, etc.).</span>
                         </p>
                     </div>
-                    <div class="mt-6 rounded-xl bg-dark-base border border-dark-border/60 p-4">
+                    <div class="mt-5 sm:mt-6 rounded-xl bg-dark-base border border-dark-border/60 p-3 sm:p-4">
                         <p class="text-[10px] font-bold text-brand-blue">Office de Tourisme du Pays Tarusate</p>
                     </div>
                 </div>
-                <div class="glass-card flex flex-col justify-between rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1">
+                <div class="glass-card flex flex-col justify-between rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1">
                     <div>
-                        <h3 class="text-lg font-bold text-white mb-2">
+                        <h3 class="text-base sm:text-lg font-bold text-white mb-2">
                             <span class="lang-fr">Projets étudiants</span><span class="lang-en hidden">Student Projects</span><span class="lang-es hidden">Proyectos estudiantiles</span>
                         </h3>
                         <p class="text-xs text-slate-400 leading-relaxed">
@@ -494,13 +493,13 @@
                             <span class="lang-es hidden">Contribución al proyecto estudiantil "TC Challenge": organización de torneos deportivos (FIFA, fútbol 5, pádel) y coordinación global.</span>
                         </p>
                     </div>
-                    <div class="mt-6 rounded-xl bg-dark-base border border-dark-border/60 p-4">
+                    <div class="mt-5 sm:mt-6 rounded-xl bg-dark-base border border-dark-border/60 p-3 sm:p-4">
                         <p class="text-[10px] font-bold text-brand-blue">BUT Techniques de Commercialisation</p>
                     </div>
                 </div>
-                <div class="glass-card flex flex-col justify-between rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1">
+                <div class="glass-card flex flex-col justify-between rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1">
                     <div>
-                        <h3 class="text-lg font-bold text-white mb-2">
+                        <h3 class="text-base sm:text-lg font-bold text-white mb-2">
                             <span class="lang-fr">Organisation de compétitions sportives</span><span class="lang-en hidden">Sports Competitions Org.</span><span class="lang-es hidden">Organización de competiciones</span>
                         </h3>
                         <p class="text-xs text-slate-400 leading-relaxed">
@@ -509,49 +508,49 @@
                             <span class="lang-es hidden">Gestión de inventario, inscripciones y logística de torneos de bádminton.</span>
                         </p>
                     </div>
-                    <div class="mt-6 rounded-xl bg-dark-base border border-dark-border/60 p-4">
+                    <div class="mt-5 sm:mt-6 rounded-xl bg-dark-base border border-dark-border/60 p-3 sm:p-4">
                         <p class="text-[10px] font-bold text-brand-blue">BSC Unna</p>
                     </div>
                 </div>
             </div>
 
-            <div id="tab-e" class="tab-content hidden grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                <div class="glass-card flex flex-col rounded-2xl p-6 border-t-4 border-t-brand-pin">
-                    <h3 class="text-lg font-bold text-white mb-2">
+            <div id="tab-e" class="tab-content hidden grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <div class="glass-card flex flex-col rounded-2xl p-5 sm:p-6 border-t-4 border-t-brand-pin">
+                    <h3 class="text-base sm:text-lg font-bold text-white mb-2">
                         <span class="lang-fr">Français</span><span class="lang-en hidden">French</span><span class="lang-es hidden">Francés</span>
                     </h3>
-                    <div class="mt-4 rounded-xl bg-dark-base border border-dark-border p-4 h-full">
-                        <p class="text-sm font-bold text-brand-pin">
+                    <div class="mt-4 rounded-xl bg-dark-base border border-dark-border p-3 sm:p-4 h-full">
+                        <p class="text-xs sm:text-sm font-bold text-brand-pin">
                             <span class="lang-fr">Langue maternelle</span><span class="lang-en hidden">Native language</span><span class="lang-es hidden">Lengua materna</span>
                         </p>
-                        <p class="text-xs text-slate-400 mt-2 leading-relaxed flex flex-col gap-1">
+                        <p class="text-[11px] sm:text-xs text-slate-400 mt-2 leading-relaxed flex flex-col gap-1">
                             <span><span class="lang-fr">Certification du Projet Voltaire.</span><span class="lang-en hidden">Projet Voltaire Certification.</span><span class="lang-es hidden">Certificación del Projet Voltaire.</span></span>
                         </p>
                     </div>
                 </div>
-                <div class="glass-card flex flex-col rounded-2xl p-6 border-t-4 border-t-brand-blue">
-                    <h3 class="text-lg font-bold text-white mb-2">
+                <div class="glass-card flex flex-col rounded-2xl p-5 sm:p-6 border-t-4 border-t-brand-blue">
+                    <h3 class="text-base sm:text-lg font-bold text-white mb-2">
                         <span class="lang-fr">Anglais</span><span class="lang-en hidden">English</span><span class="lang-es hidden">Inglés</span>
                     </h3>
-                    <div class="mt-4 rounded-xl bg-dark-base border border-dark-border p-4 h-full">
-                        <p class="text-sm font-bold text-brand-blue">
+                    <div class="mt-4 rounded-xl bg-dark-base border border-dark-border p-3 sm:p-4 h-full">
+                        <p class="text-xs sm:text-sm font-bold text-brand-blue">
                             <span class="lang-fr">Usage professionnel</span><span class="lang-en hidden">Professional usage</span><span class="lang-es hidden">Uso profesional</span>
                         </p>
-                        <p class="text-xs text-slate-400 mt-2 leading-relaxed">
-                            <span class="lang-fr">Voyages, stage en Allemagne, 760 au TOEIC.</span><span class="lang-en hidden">Travels, internship in Germany, 760 on TOEIC.</span><span class="lang-es hidden">Viajes, prácticas en Alemania, 760 en el TOEIC.</span>
+                        <p class="text-[11px] sm:text-xs text-slate-400 mt-2 leading-relaxed">
+                            <span class="lang-fr">Cours et vie académique à l'Université de Lima, stage en Allemagne.</span><span class="lang-en hidden">Courses and academic life at the University of Lima, internship in Germany.</span><span class="lang-es hidden">Clases y vida académica en la Universidad de Lima, prácticas en Alemania.</span>
                         </p>
                     </div>
                 </div>
-                <div class="glass-card flex flex-col rounded-2xl p-6 border-t-4 border-t-brand-ochre">
-                    <h3 class="text-lg font-bold text-white mb-2">
+                <div class="glass-card flex flex-col rounded-2xl p-5 sm:p-6 border-t-4 border-t-brand-ochre">
+                    <h3 class="text-base sm:text-lg font-bold text-white mb-2">
                         <span class="lang-fr">Espagnol</span><span class="lang-en hidden">Spanish</span><span class="lang-es hidden">Español</span>
                     </h3>
-                    <div class="mt-4 rounded-xl bg-dark-base border border-dark-border p-4 h-full">
-                        <p class="text-sm font-bold text-brand-ochre">
-                            <span class="lang-fr">Usage opérationnel</span><span class="lang-en hidden">Operational usage</span><span class="lang-es hidden">Uso operativo</span>
+                    <div class="mt-4 rounded-xl bg-dark-base border border-dark-border p-3 sm:p-4 h-full">
+                        <p class="text-xs sm:text-sm font-bold text-brand-ochre">
+                            <span class="lang-fr">Usage professionnel</span><span class="lang-en hidden">Professional usage</span><span class="lang-es hidden">Uso profesional</span>
                         </p>
-                        <p class="text-xs text-slate-400 mt-2 leading-relaxed">
-                            <span class="lang-fr">Pratiqué au cours de différents voyages.</span><span class="lang-en hidden">Practiced during various travels.</span><span class="lang-es hidden">Practicado durante varios viajes.</span>
+                        <p class="text-[11px] sm:text-xs text-slate-400 mt-2 leading-relaxed">
+                            <span class="lang-fr">Cours et immersion quotidienne à Lima (Pérou).</span><span class="lang-en hidden">Courses and daily immersion in Lima (Peru).</span><span class="lang-es hidden">Clases e inmersión diaria en Lima (Perú).</span>
                         </p>
                     </div>
                 </div>
@@ -559,38 +558,40 @@
         </div>
     </section>
 
-    <section id="experiences" class="py-24 relative z-10 border-t border-dark-border/20">
-        <div class="mx-auto max-w-5xl px-6">
-            <div class="mb-16 text-center">
-                <span class="text-xs font-black uppercase tracking-widest text-brand-pin flex justify-center items-center gap-2">
-                    <span class="w-8 h-px bg-brand-pin"></span> 03 — <span class="lang-fr">Mon parcours</span><span class="lang-en hidden">Background</span><span class="lang-es hidden">Mi trayectoria</span> <span class="w-8 h-px bg-brand-pin"></span>
+    <section id="experiences" class="py-16 sm:py-24 relative z-10 border-t border-dark-border/20">
+        <div class="mx-auto max-w-5xl px-4 sm:px-6">
+            <div class="mb-12 sm:mb-16 text-center">
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-widest text-brand-pin flex justify-center items-center gap-2">
+                    <span class="w-6 sm:w-8 h-px bg-brand-pin"></span> 03 — <span class="lang-fr">Mon parcours</span><span class="lang-en hidden">Background</span><span class="lang-es hidden">Mi trayectoria</span> <span class="w-6 sm:w-8 h-px bg-brand-pin"></span>
                 </span>
-                <h2 class="text-3xl font-black text-white mt-4 sm:text-4xl">
+                <h2 class="text-2xl font-black text-white mt-3 sm:mt-4 sm:text-4xl">
                     <span class="lang-fr">Expériences professionnelles</span><span class="lang-en hidden">Professional Experience</span><span class="lang-es hidden">Experiencia Profesional</span>
                 </h2>
             </div>
 
-            <div class="relative ml-4 md:ml-32 space-y-12">
-                <div class="absolute top-0 bottom-0 left-[7.5px] md:-left-[24.5px] w-1 bg-gradient-to-b from-brand-pin via-brand-blue to-dark-base rounded-full z-0"></div>
+            <!-- Ajustement responsive de la ligne temporelle -->
+            <div class="relative ml-2 sm:ml-4 md:ml-32 space-y-10 sm:space-y-12">
+                <!-- La ligne verticale de la timeline -->
+                <div class="absolute top-0 bottom-0 left-[11px] md:-left-[24.5px] w-1 bg-gradient-to-b from-brand-pin via-brand-blue to-dark-base rounded-full z-0"></div>
 
                 <!-- OTPT -->
-                <div class="relative pl-8 md:pl-0 group">
-                    <span class="absolute left-[3px] md:-left-[29px] top-1.5 h-3 w-3 rounded-full bg-brand-pin shadow-[0_0_10px_rgba(16,185,129,0.8)] z-10 ring-4 ring-dark-base"></span>
-                    <div class="md:absolute md:-left-40 md:top-1 text-xs font-black uppercase tracking-widest text-brand-pin">
-                        <span class="lang-fr">Déc. 2025 -<br>Août 2026</span><span class="lang-en hidden">Dec 2025 -<br>Aug 2026</span><span class="lang-es hidden">Dic 2025 -<br>Ago 2026</span>
+                <div class="relative pl-8 sm:pl-10 md:pl-0 group">
+                    <span class="absolute left-[7px] md:-left-[29px] top-1.5 md:top-1.5 h-3 w-3 rounded-full bg-brand-pin shadow-[0_0_10px_rgba(16,185,129,0.8)] z-10 ring-4 ring-dark-base"></span>
+                    <div class="block mb-3 md:absolute md:-left-40 md:top-1 text-[10px] sm:text-xs font-black uppercase tracking-widest text-brand-pin">
+                        <span class="lang-fr">Déc. 2025 - Août 2026</span><span class="lang-en hidden">Dec 2025 - Aug 2026</span><span class="lang-es hidden">Dic 2025 - Ago 2026</span>
                     </div>
-                    <div class="glass-card rounded-2xl p-6 transition-all duration-300 group-hover:border-brand-pin/50 group-hover:-translate-y-1 flex flex-col sm:flex-row gap-6 items-start">
-                        <div class="shrink-0 pt-1">
-                            <img src="otpt.png" alt="OTPT" class="w-16 h-16 object-contain">
+                    <div class="glass-card rounded-2xl p-5 sm:p-6 transition-all duration-300 group-hover:border-brand-pin/50 group-hover:-translate-y-1 flex flex-col sm:flex-row gap-4 sm:gap-6 items-start">
+                        <div class="shrink-0 sm:pt-1">
+                            <img src="otpt.png" alt="OTPT" class="w-12 h-12 sm:w-16 sm:h-16 object-contain">
                         </div>
                         <div>
-                            <h3 class="text-base font-extrabold text-white">
+                            <h3 class="text-sm sm:text-base font-extrabold text-white">
                                 <span class="lang-fr">Responsable Communication et Marketing (Alternance)</span>
                                 <span class="lang-en hidden">Communication and Marketing Manager (Work-study)</span>
                                 <span class="lang-es hidden">Responsable de Comunicación y Marketing (Alternancia)</span>
                             </h3>
-                            <p class="text-xs text-slate-400 font-medium mt-1">Office de Tourisme du Pays Tarusate — Tartas</p>
-                            <ul class="mt-4 space-y-2 text-xs text-slate-300 list-disc pl-4 marker:text-brand-pin">
+                            <p class="text-[11px] sm:text-xs text-slate-400 font-medium mt-1">Office de Tourisme du Pays Tarusate — Tartas</p>
+                            <ul class="mt-3 sm:mt-4 space-y-1.5 sm:space-y-2 text-[11px] sm:text-xs text-slate-300 list-disc pl-4 marker:text-brand-pin">
                                 <li><span class="lang-fr">Construction et mise en œuvre du plan de communication du territoire.</span><span class="lang-en hidden">Construction and implementation of the communication plan.</span><span class="lang-es hidden">Construcción e implementación del plan de comunicación.</span></li>
                                 <li><span class="lang-fr">Réalisation d’un mémoire universitaire sur l’influence des réseaux sociaux sur le tourisme landais.</span><span class="lang-en hidden">Writing a university thesis on the influence of social networks on tourism in the Landes region.</span><span class="lang-es hidden">Redacción de una tesina universitaria sobre la influencia de las redes sociales en el turismo de las Landas.</span></li>
                                 <li><span class="lang-fr">Missions variées (accueil, événementiel, gestion de projet globale).</span><span class="lang-en hidden">Various missions (reception, events, overall project management).</span><span class="lang-es hidden">Diversas misiones (recepción, eventos, gestión global de proyectos).</span></li>
@@ -600,21 +601,21 @@
                 </div>
 
                 <!-- Crédit Agricole 2025 -->
-                <div class="relative pl-8 md:pl-0 group">
-                    <span class="absolute left-[3px] md:-left-[29px] top-1.5 h-3 w-3 rounded-full bg-brand-blue shadow-[0_0_10px_rgba(59,130,246,0.5)] z-10 ring-4 ring-dark-base"></span>
-                    <div class="md:absolute md:-left-40 md:top-1 text-xs font-black uppercase tracking-widest text-brand-blue">
+                <div class="relative pl-8 sm:pl-10 md:pl-0 group">
+                    <span class="absolute left-[7px] md:-left-[29px] top-1.5 h-3 w-3 rounded-full bg-brand-blue shadow-[0_0_10px_rgba(59,130,246,0.5)] z-10 ring-4 ring-dark-base"></span>
+                    <div class="block mb-3 md:absolute md:-left-40 md:top-1 text-[10px] sm:text-xs font-black uppercase tracking-widest text-brand-blue">
                         <span class="lang-fr">Juil. 2025</span><span class="lang-en hidden">Jul 2025</span><span class="lang-es hidden">Jul 2025</span>
                     </div>
-                    <div class="glass-card rounded-2xl p-6 transition-all duration-300 group-hover:border-brand-blue/50 group-hover:-translate-y-1 flex flex-col sm:flex-row gap-6 items-start">
-                        <div class="shrink-0 pt-1">
-                            <img src="ca.png" alt="Crédit Agricole" class="w-16 h-16 object-contain">
+                    <div class="glass-card rounded-2xl p-5 sm:p-6 transition-all duration-300 group-hover:border-brand-blue/50 group-hover:-translate-y-1 flex flex-col sm:flex-row gap-4 sm:gap-6 items-start">
+                        <div class="shrink-0 sm:pt-1">
+                            <img src="ca.png" alt="Crédit Agricole" class="w-12 h-12 sm:w-16 sm:h-16 object-contain">
                         </div>
                         <div>
-                            <h3 class="text-base font-extrabold text-white">
+                            <h3 class="text-sm sm:text-base font-extrabold text-white">
                                 <span class="lang-fr">Chargé d'accueil (CDD)</span><span class="lang-en hidden">Receptionist (Fixed-term)</span><span class="lang-es hidden">Gestor de Atención al Cliente (Contrato)</span>
                             </h3>
-                            <p class="text-xs text-slate-400 font-medium mt-1">Crédit Agricole — Saint-Paul-lès-Dax</p>
-                            <ul class="mt-4 space-y-2 text-xs text-slate-300 list-disc pl-4 marker:text-brand-blue">
+                            <p class="text-[11px] sm:text-xs text-slate-400 font-medium mt-1">Crédit Agricole — Saint-Paul-lès-Dax</p>
+                            <ul class="mt-3 sm:mt-4 space-y-1.5 sm:space-y-2 text-[11px] sm:text-xs text-slate-300 list-disc pl-4 marker:text-brand-blue">
                                 <li><span class="lang-fr">Travail en équipe.</span><span class="lang-en hidden">Teamwork.</span><span class="lang-es hidden">Trabajo en equipo.</span></li>
                                 <li><span class="lang-fr">Accueil quotidien et analyse des besoins des clients.</span><span class="lang-en hidden">Daily reception and analysis of customer needs.</span><span class="lang-es hidden">Atención diaria y análisis de las necesidades del cliente.</span></li>
                                 <li><span class="lang-fr">Traitement des opérations courantes (virements, retraits).</span><span class="lang-en hidden">Processing of routine operations (transfers, withdrawals).</span><span class="lang-es hidden">Tratamiento de operaciones corrientes (transferencias, reintegros).</span></li>
@@ -624,21 +625,21 @@
                 </div>
 
                 <!-- Thermes de Saubusse -->
-                <div class="relative pl-8 md:pl-0 group">
-                    <span class="absolute left-[3px] md:-left-[29px] top-1.5 h-3 w-3 rounded-full bg-slate-500 z-10 ring-4 ring-dark-base"></span>
-                    <div class="md:absolute md:-left-40 md:top-1 text-xs font-black uppercase tracking-widest text-slate-500">
-                        <span class="lang-fr">Janv. - Févr.<br>2025</span><span class="lang-en hidden">Jan - Feb<br>2025</span><span class="lang-es hidden">Ene - Feb<br>2025</span>
+                <div class="relative pl-8 sm:pl-10 md:pl-0 group">
+                    <span class="absolute left-[7px] md:-left-[29px] top-1.5 h-3 w-3 rounded-full bg-slate-400 z-10 ring-4 ring-dark-base"></span>
+                    <div class="block mb-3 md:absolute md:-left-40 md:top-1 text-[10px] sm:text-xs font-black uppercase tracking-widest text-slate-400">
+                        <span class="lang-fr">Janv. - Févr. 2025</span><span class="lang-en hidden">Jan - Feb 2025</span><span class="lang-es hidden">Ene - Feb 2025</span>
                     </div>
-                    <div class="glass-card rounded-2xl p-6 transition-all duration-300 hover:border-slate-500/50 hover:-translate-y-1 flex flex-col sm:flex-row gap-6 items-start">
-                        <div class="shrink-0 pt-1">
-                            <img src="thermes.png" alt="Thermes de Saubusse" class="w-16 h-16 object-contain">
+                    <div class="glass-card rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:border-slate-400/50 hover:-translate-y-1 flex flex-col sm:flex-row gap-4 sm:gap-6 items-start">
+                        <div class="shrink-0 sm:pt-1">
+                            <img src="thermes.png" alt="Thermes de Saubusse" class="w-12 h-12 sm:w-16 sm:h-16 object-contain">
                         </div>
                         <div>
-                            <h3 class="text-base font-extrabold text-white">
+                            <h3 class="text-sm sm:text-base font-extrabold text-white">
                                 <span class="lang-fr">Responsable Marketing Digital (Stage)</span><span class="lang-en hidden">Digital Marketing Manager (Internship)</span><span class="lang-es hidden">Responsable de Marketing Digital (Prácticas)</span>
                             </h3>
-                            <p class="text-xs text-slate-400 font-medium mt-1">Thermes de Saubusse — Saubusse</p>
-                            <ul class="mt-4 space-y-2 text-xs text-slate-300 list-disc pl-4 marker:text-slate-500">
+                            <p class="text-[11px] sm:text-xs text-slate-400 font-medium mt-1">Thermes de Saubusse — Saubusse</p>
+                            <ul class="mt-3 sm:mt-4 space-y-1.5 sm:space-y-2 text-[11px] sm:text-xs text-slate-300 list-disc pl-4 marker:text-slate-400">
                                 <li><span class="lang-fr">Audit complet de l'écosystème numérique.</span><span class="lang-en hidden">Comprehensive audit of the digital ecosystem.</span><span class="lang-es hidden">Auditoría completa del ecosistema digital.</span></li>
                                 <li><span class="lang-fr">Étude comparative de solutions d'Intelligence Artificielle.</span><span class="lang-en hidden">Comparative study of AI solutions.</span><span class="lang-es hidden">Estudio comparativo de soluciones de IA.</span></li>
                                 <li><span class="lang-fr">Conception de tableaux de bord Excel automatisés.</span><span class="lang-en hidden">Design of automated Excel dashboards.</span><span class="lang-es hidden">Diseño de cuadros de mando Excel automatizados.</span></li>
@@ -647,46 +648,22 @@
                     </div>
                 </div>
 
-                <!-- BSC Unna -->
-                <div class="relative pl-8 md:pl-0 group">
-                    <span class="absolute left-[3px] md:-left-[29px] top-1.5 h-3 w-3 rounded-full bg-slate-500 z-10 ring-4 ring-dark-base"></span>
-                    <div class="md:absolute md:-left-40 md:top-1 text-xs font-black uppercase tracking-widest text-slate-500">
-                        <span class="lang-fr">Janv. - Févr.<br>2025</span><span class="lang-en hidden">Jan - Feb<br>2025</span><span class="lang-es hidden">Ene - Feb<br>2025</span>
-                    </div>
-                    <div class="glass-card rounded-2xl p-6 transition-all duration-300 hover:border-slate-500/50 hover:-translate-y-1 flex flex-col sm:flex-row gap-6 items-start">
-                        <div class="shrink-0 pt-1">
-                            <img src="unna.jpeg" alt="BSC Unna" class="w-16 h-16 object-contain">
-                        </div>
-                        <div>
-                            <h3 class="text-base font-extrabold text-white">
-                                <span class="lang-fr">Chargé de Communication (Stage)</span><span class="lang-en hidden">Communications Officer (Internship)</span><span class="lang-es hidden">Responsable de Comunicación (Prácticas)</span>
-                            </h3>
-                            <p class="text-xs text-slate-400 font-medium mt-1">BSC Unna — Unna (<span class="lang-fr">Allemagne</span><span class="lang-en hidden">Germany</span><span class="lang-es hidden">Alemania</span>)</p>
-                            <ul class="mt-4 space-y-2 text-xs text-slate-300 list-disc pl-4 marker:text-slate-500">
-                                <li><span class="lang-fr">Construction d'un plan de communication.</span><span class="lang-en hidden">Development of a communication plan.</span><span class="lang-es hidden">Construcción de un plan de comunicación.</span></li>
-                                <li><span class="lang-fr">Création de contenu pour les réseaux sociaux.</span><span class="lang-en hidden">Creation of content for social networks.</span><span class="lang-es hidden">Creación de contenido para redes sociales.</span></li>
-                                <li><span class="lang-fr">Réalisation d'une veille concurrentielle.</span><span class="lang-en hidden">Conducting a competitive watch.</span><span class="lang-es hidden">Realización de vigilancia competitiva.</span></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
                 <!-- Crédit Agricole 2024 -->
-                <div class="relative pl-8 md:pl-0 group">
-                    <span class="absolute left-[3px] md:-left-[29px] top-1.5 h-3 w-3 rounded-full bg-slate-600 z-10 ring-4 ring-dark-base"></span>
-                    <div class="md:absolute md:-left-40 md:top-1 text-xs font-black uppercase tracking-widest text-slate-500">
+                <div class="relative pl-8 sm:pl-10 md:pl-0 group">
+                    <span class="absolute left-[7px] md:-left-[29px] top-1.5 h-3 w-3 rounded-full bg-slate-500 z-10 ring-4 ring-dark-base"></span>
+                    <div class="block mb-3 md:absolute md:-left-40 md:top-1 text-[10px] sm:text-xs font-black uppercase tracking-widest text-slate-500">
                         <span class="lang-fr">Juil. 2024</span><span class="lang-en hidden">Jul 2024</span><span class="lang-es hidden">Jul 2024</span>
                     </div>
-                    <div class="glass-card rounded-2xl p-6 transition-all duration-300 hover:border-slate-500/50 hover:-translate-y-1 flex flex-col sm:flex-row gap-6 items-start">
-                        <div class="shrink-0 pt-1">
-                            <img src="ca.png" alt="Crédit Agricole" class="w-16 h-16 object-contain">
+                    <div class="glass-card rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:border-slate-500/50 hover:-translate-y-1 flex flex-col sm:flex-row gap-4 sm:gap-6 items-start">
+                        <div class="shrink-0 sm:pt-1">
+                            <img src="ca.png" alt="Crédit Agricole" class="w-12 h-12 sm:w-16 sm:h-16 object-contain">
                         </div>
                         <div>
-                            <h3 class="text-base font-extrabold text-white">
+                            <h3 class="text-sm sm:text-base font-extrabold text-white">
                                 <span class="lang-fr">Chargé d'accueil (CDD)</span><span class="lang-en hidden">Receptionist (Fixed-term)</span><span class="lang-es hidden">Gestor de Atención al Cliente (Contrato)</span>
                             </h3>
-                            <p class="text-xs text-slate-400 font-medium mt-1">Crédit Agricole — Saint-Paul-lès-Dax</p>
-                            <ul class="mt-4 space-y-2 text-xs text-slate-300 list-disc pl-4 marker:text-slate-500">
+                            <p class="text-[11px] sm:text-xs text-slate-400 font-medium mt-1">Crédit Agricole — Saint-Paul-lès-Dax</p>
+                            <ul class="mt-3 sm:mt-4 space-y-1.5 sm:space-y-2 text-[11px] sm:text-xs text-slate-300 list-disc pl-4 marker:text-slate-500">
                                 <li><span class="lang-fr">Travail en équipe.</span><span class="lang-en hidden">Teamwork.</span><span class="lang-es hidden">Trabajo en equipo.</span></li>
                                 <li><span class="lang-fr">Accueil quotidien et analyse des besoins des clients.</span><span class="lang-en hidden">Daily reception and analysis of customer needs.</span><span class="lang-es hidden">Atención diaria y análisis de las necesidades del cliente.</span></li>
                                 <li><span class="lang-fr">Traitement des opérations courantes (virements, retraits).</span><span class="lang-en hidden">Processing of routine operations (transfers, withdrawals).</span><span class="lang-es hidden">Tratamiento de operaciones corrientes (transferencias, reintegros).</span></li>
@@ -695,22 +672,46 @@
                     </div>
                 </div>
 
-                <!-- SPORT 2000 -->
-                <div class="relative pl-8 md:pl-0 group">
-                    <span class="absolute left-[3px] md:-left-[29px] top-1.5 h-3 w-3 rounded-full bg-slate-700 z-10 ring-4 ring-dark-base"></span>
-                    <div class="md:absolute md:-left-40 md:top-1 text-xs font-black uppercase tracking-widest text-slate-600">
-                        <span class="lang-fr">Janv. 2024</span><span class="lang-en hidden">Jan 2024</span><span class="lang-es hidden">Ene 2024</span>
+                <!-- BSC Unna -->
+                <div class="relative pl-8 sm:pl-10 md:pl-0 group">
+                    <span class="absolute left-[7px] md:-left-[29px] top-1.5 h-3 w-3 rounded-full bg-slate-600 z-10 ring-4 ring-dark-base"></span>
+                    <div class="block mb-3 md:absolute md:-left-40 md:top-1 text-[10px] sm:text-xs font-black uppercase tracking-widest text-slate-600">
+                        <span class="lang-fr">Mai - Juin 2024</span><span class="lang-en hidden">May - Jun 2024</span><span class="lang-es hidden">Mayo - Jun 2024</span>
                     </div>
-                    <div class="glass-card rounded-2xl p-6 transition-all duration-300 hover:border-slate-500/50 hover:-translate-y-1 flex flex-col sm:flex-row gap-6 items-start">
-                        <div class="shrink-0 pt-1">
-                            <img src="sport2000.png" alt="SPORT 2000" class="w-16 h-16 object-contain">
+                    <div class="glass-card rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:border-slate-500/50 hover:-translate-y-1 flex flex-col sm:flex-row gap-4 sm:gap-6 items-start">
+                        <div class="shrink-0 sm:pt-1">
+                            <img src="unna.jpeg" alt="BSC Unna" class="w-12 h-12 sm:w-16 sm:h-16 object-contain">
                         </div>
                         <div>
-                            <h3 class="text-base font-extrabold text-white">
+                            <h3 class="text-sm sm:text-base font-extrabold text-white">
+                                <span class="lang-fr">Chargé de Communication (Stage)</span><span class="lang-en hidden">Communications Officer (Internship)</span><span class="lang-es hidden">Responsable de Comunicación (Prácticas)</span>
+                            </h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400 font-medium mt-1">BSC Unna — Unna (<span class="lang-fr">Allemagne</span><span class="lang-en hidden">Germany</span><span class="lang-es hidden">Alemania</span>)</p>
+                            <ul class="mt-3 sm:mt-4 space-y-1.5 sm:space-y-2 text-[11px] sm:text-xs text-slate-300 list-disc pl-4 marker:text-slate-600">
+                                <li><span class="lang-fr">Construction d'un plan de communication.</span><span class="lang-en hidden">Development of a communication plan.</span><span class="lang-es hidden">Construcción de un plan de comunicación.</span></li>
+                                <li><span class="lang-fr">Création de contenu pour les réseaux sociaux.</span><span class="lang-en hidden">Creation of content for social networks.</span><span class="lang-es hidden">Creación de contenido para redes sociales.</span></li>
+                                <li><span class="lang-fr">Réalisation d'une veille concurrentielle.</span><span class="lang-en hidden">Conducting a competitive watch.</span><span class="lang-es hidden">Realización de vigilancia competitiva.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SPORT 2000 -->
+                <div class="relative pl-8 sm:pl-10 md:pl-0 group">
+                    <span class="absolute left-[7px] md:-left-[29px] top-1.5 h-3 w-3 rounded-full bg-slate-700 z-10 ring-4 ring-dark-base"></span>
+                    <div class="block mb-3 md:absolute md:-left-40 md:top-1 text-[10px] sm:text-xs font-black uppercase tracking-widest text-slate-700">
+                        <span class="lang-fr">Janv. 2024</span><span class="lang-en hidden">Jan 2024</span><span class="lang-es hidden">Ene 2024</span>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:border-slate-500/50 hover:-translate-y-1 flex flex-col sm:flex-row gap-4 sm:gap-6 items-start">
+                        <div class="shrink-0 sm:pt-1">
+                            <img src="sport2000.png" alt="SPORT 2000" class="w-12 h-12 sm:w-16 sm:h-16 object-contain">
+                        </div>
+                        <div>
+                            <h3 class="text-sm sm:text-base font-extrabold text-white">
                                 <span class="lang-fr">Conseiller de vente (Stage)</span><span class="lang-en hidden">Sales Assistant (Internship)</span><span class="lang-es hidden">Asesor de Ventas (Prácticas)</span>
                             </h3>
-                            <p class="text-xs text-slate-400 font-medium mt-1">SPORT 2000 — Dax</p>
-                            <ul class="mt-4 space-y-2 text-xs text-slate-300 list-disc pl-4 marker:text-slate-600">
+                            <p class="text-[11px] sm:text-xs text-slate-400 font-medium mt-1">SPORT 2000 — Dax</p>
+                            <ul class="mt-3 sm:mt-4 space-y-1.5 sm:space-y-2 text-[11px] sm:text-xs text-slate-300 list-disc pl-4 marker:text-slate-700">
                                 <li><span class="lang-fr">Accueil et accompagnement de la clientèle en magasin.</span><span class="lang-en hidden">Welcoming and assisting customers in-store.</span><span class="lang-es hidden">Atención y acompañamiento de clientes en tienda.</span></li>
                                 <li><span class="lang-fr">Analyse des besoins et proposition de solutions adaptées.</span><span class="lang-en hidden">Analyzing needs and proposing suitable solutions.</span><span class="lang-es hidden">Análisis de necesidades y propuesta de soluciones.</span></li>
                                 <li><span class="lang-fr">Participation aux actions de merchandising.</span><span class="lang-en hidden">Participation in merchandising actions.</span><span class="lang-es hidden">Participación en acciones de merchandising.</span></li>
@@ -722,88 +723,88 @@
         </div>
     </section>
 
-    <section id="formation" class="py-24 relative z-10 border-t border-dark-border/20 bg-dark-card/5">
-        <div class="mx-auto max-w-7xl px-6">
-            <div class="mb-16 text-center">
-                <span class="text-xs font-black uppercase tracking-widest text-brand-blue flex justify-center items-center gap-2">
-                    <span class="w-8 h-px bg-brand-blue"></span>
+    <section id="formation" class="py-16 sm:py-24 relative z-10 border-t border-dark-border/20 bg-dark-card/5">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+            <div class="mb-10 sm:mb-16 text-center">
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-widest text-brand-blue flex justify-center items-center gap-2">
+                    <span class="w-6 sm:w-8 h-px bg-brand-blue"></span>
                     <span class="lang-fr">Formation</span><span class="lang-en hidden">Education</span><span class="lang-es hidden">Formación</span>
-                    <span class="w-8 h-px bg-brand-blue"></span>
+                    <span class="w-6 sm:w-8 h-px bg-brand-blue"></span>
                 </span>
-                <h2 class="text-3xl font-black text-white mt-4 sm:text-4xl">
+                <h2 class="text-2xl font-black text-white mt-3 sm:mt-4 sm:text-4xl">
                     <span class="lang-fr">Parcours académique</span><span class="lang-en hidden">Academic Background</span><span class="lang-es hidden">Formación Académica</span>
                 </h2>
             </div>
 
-            <div class="grid gap-8 lg:grid-cols-3">
+            <div class="grid gap-6 sm:gap-8 lg:grid-cols-3">
                 <!-- Universidad de Lima -->
                 <div class="glass-card rounded-2xl flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:border-brand-pin/50 group">
-                    <div class="w-full h-32 flex items-center justify-center p-6 border-b border-dark-border/50">
+                    <div class="w-full h-28 sm:h-32 flex items-center justify-center p-6 border-b border-dark-border/50">
                         <img src="ulima.png" alt="Universidad de Lima" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-500">
                     </div>
-                    <div class="p-6 md:p-8 flex flex-col flex-grow">
-                        <div class="mb-5">
-                            <span class="inline-block text-xs font-black uppercase tracking-widest text-slate-400 bg-dark-base px-3 py-1.5 rounded-full border border-dark-border shadow-inner">2026 - 2027</span>
+                    <div class="p-5 sm:p-6 md:p-8 flex flex-col flex-grow">
+                        <div class="mb-4 sm:mb-5">
+                            <span class="inline-block text-[10px] sm:text-xs font-black uppercase tracking-widest text-slate-400 bg-dark-base px-3 py-1 sm:py-1.5 rounded-full border border-dark-border shadow-inner">2026 - 2027</span>
                         </div>
-                        <h3 class="text-xl font-extrabold text-white mb-2 leading-tight">
+                        <h3 class="text-lg sm:text-xl font-extrabold text-white mb-2 leading-tight">
                             <span class="lang-fr">Échange universitaire</span>
                             <span class="lang-en hidden">University exchange</span>
                             <span class="lang-es hidden">Intercambio universitario</span>
                         </h3>
-                        <p class="text-sm font-bold text-brand-pin mb-4">
+                        <p class="text-xs sm:text-sm font-bold text-brand-pin mb-3 sm:mb-4">
                             Universidad de Lima 
                             <span class="lang-fr">(Pérou)</span><span class="lang-en hidden">(Peru)</span><span class="lang-es hidden">(Perú)</span>
                         </p>
-                        <p class="text-xs text-slate-400 leading-relaxed mt-auto">
-                            <span class="lang-fr">Dans le cadre d'un Diplôme Universitaire d'Études Technologiques Internationales (DUETI).</span>
-                            <span class="lang-en hidden">As part of an International Technological University Diploma (DUETI).</span>
-                            <span class="lang-es hidden">Como parte de un Diploma Universitario de Estudios Tecnológicos Internacionales (DUETI).</span>
+                        <p class="text-[11px] sm:text-xs text-slate-400 leading-relaxed mt-auto">
+                            <span class="lang-fr">Dans le cadre d'un Diplôme Universitaire d'Études technologiques Internationales, je suis actuellement en année d'échange universitaire à la Universidad de Lima, au Pérou.</span>
+                            <span class="lang-en hidden">As part of an International Technological University Diploma, I am currently on an exchange year at the Universidad de Lima, in Peru.</span>
+                            <span class="lang-es hidden">Como parte de un Diploma Universitario de Estudios Tecnológicos Internacionales, actualmente estoy en un año de intercambio en la Universidad de Lima, en Perú.</span>
                         </p>
                     </div>
                 </div>
 
                 <!-- BUT TC Bordeaux -->
                 <div class="glass-card rounded-2xl flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:border-brand-blue/50 group">
-                    <div class="w-full h-32 flex items-center justify-center p-6 border-b border-dark-border/50">
-                        <img src="BM_TCOBX_RVB.webp" alt="IUT Bordeaux" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                    <div class="w-full h-28 sm:h-32 flex items-center justify-center p-6 border-b border-dark-border/50">
+                        <img src="tcbdx.png" alt="IUT Bordeaux" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-500">
                     </div>
-                    <div class="p-6 md:p-8 flex flex-col flex-grow">
-                        <div class="mb-5">
-                            <span class="inline-block text-xs font-black uppercase tracking-widest text-slate-400 bg-dark-base px-3 py-1.5 rounded-full border border-dark-border shadow-inner">2023 - 2026</span>
+                    <div class="p-5 sm:p-6 md:p-8 flex flex-col flex-grow">
+                        <div class="mb-4 sm:mb-5">
+                            <span class="inline-block text-[10px] sm:text-xs font-black uppercase tracking-widest text-slate-400 bg-dark-base px-3 py-1 sm:py-1.5 rounded-full border border-dark-border shadow-inner">2023 - 2026</span>
                         </div>
-                        <h3 class="text-xl font-extrabold text-white mb-2 leading-tight">
+                        <h3 class="text-lg sm:text-xl font-extrabold text-white mb-2 leading-tight">
                             <span class="lang-fr">BUT Techniques de Commercialisation</span>
                             <span class="lang-en hidden">Bachelor in Business and Marketing</span>
                             <span class="lang-es hidden">Grado en Técnicas de Comercialización</span>
                         </h3>
-                        <p class="text-sm font-bold text-brand-blue mb-4">IUT de Bordeaux (Université de Bordeaux)</p>
-                        <p class="text-xs text-slate-400 leading-relaxed mt-auto">
-                            <span class="lang-fr">Parcours Marketing Digital, E-Business et Entrepreneuriat.</span>
-                            <span class="lang-en hidden">Track: Digital Marketing, E-Business, and Entrepreneurship.</span>
-                            <span class="lang-es hidden">Especialidad: Marketing Digital, E-Business y Emprendimiento.</span>
+                        <p class="text-xs sm:text-sm font-bold text-brand-blue mb-3 sm:mb-4">IUT de Bordeaux (Université de Bordeaux)</p>
+                        <p class="text-[11px] sm:text-xs text-slate-400 leading-relaxed mt-auto">
+                            <span class="lang-fr">Parcours Marketing Digital, E-Business et Entrepreneuriat — <strong class="text-white font-bold">Mention Assez Bien</strong>.</span>
+                            <span class="lang-en hidden">Track: Digital Marketing, E-Business, and Entrepreneurship — <strong class="text-white font-bold">Graduated with Merit</strong>.</span>
+                            <span class="lang-es hidden">Especialidad: Marketing Digital, E-Business y Emprendimiento — <strong class="text-white font-bold">Mención Notable</strong>.</span>
                         </p>
                     </div>
                 </div>
 
                 <!-- Lycée de Borda -->
                 <div class="glass-card rounded-2xl flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:border-slate-400/50 group">
-                    <div class="w-full h-32 flex items-center justify-center p-6 border-b border-dark-border/50">
+                    <div class="w-full h-28 sm:h-32 flex items-center justify-center p-6 border-b border-dark-border/50">
                         <img src="borda.png" alt="Lycée de Borda" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-500">
                     </div>
-                    <div class="p-6 md:p-8 flex flex-col flex-grow">
-                        <div class="mb-5">
-                            <span class="inline-block text-xs font-black uppercase tracking-widest text-slate-400 bg-dark-base px-3 py-1.5 rounded-full border border-dark-border shadow-inner">2020 - 2023</span>
+                    <div class="p-5 sm:p-6 md:p-8 flex flex-col flex-grow">
+                        <div class="mb-4 sm:mb-5">
+                            <span class="inline-block text-[10px] sm:text-xs font-black uppercase tracking-widest text-slate-400 bg-dark-base px-3 py-1 sm:py-1.5 rounded-full border border-dark-border shadow-inner">2020 - 2023</span>
                         </div>
-                        <h3 class="text-xl font-extrabold text-white mb-2 leading-tight">
+                        <h3 class="text-lg sm:text-xl font-extrabold text-white mb-2 leading-tight">
                             <span class="lang-fr">Baccalauréat Technologique STMG</span>
                             <span class="lang-en hidden">High School Diploma (Management)</span>
                             <span class="lang-es hidden">Bachillerato Tecnológico (Gestión)</span>
                         </h3>
-                        <p class="text-sm font-bold text-slate-300 mb-4">Lycée de Borda — Dax</p>
-                        <p class="text-xs text-slate-400 leading-relaxed mt-auto">
-                            <span class="lang-fr">Spécialité Marketing — Mention Bien.</span>
-                            <span class="lang-en hidden">Marketing Specialization — Graduated with Honors.</span>
-                            <span class="lang-es hidden">Especialidad Marketing — Mención de Honor (Bien).</span>
+                        <p class="text-xs sm:text-sm font-bold text-slate-300 mb-3 sm:mb-4">Lycée de Borda — Dax</p>
+                        <p class="text-[11px] sm:text-xs text-slate-400 leading-relaxed mt-auto">
+                            <span class="lang-fr">Spécialité Marketing — <strong class="text-white font-bold">Mention Bien</strong>.</span>
+                            <span class="lang-en hidden">Marketing Specialization — <strong class="text-white font-bold">Graduated with Honors</strong>.</span>
+                            <span class="lang-es hidden">Especialidad Marketing — <strong class="text-white font-bold">Mención de Honor (Bien)</strong>.</span>
                         </p>
                     </div>
                 </div>
@@ -811,70 +812,68 @@
         </div>
     </section>
 
-    <section id="interets" class="py-24 relative z-10 border-t border-dark-border/20 bg-dark-card/10">
-        <div class="mx-auto max-w-7xl px-6">
-            <div class="mb-16 text-center">
-                <span class="text-xs font-black uppercase tracking-widest text-brand-ochre flex justify-center items-center gap-2">
-                    <span class="w-8 h-px bg-brand-ochre"></span> 04 — <span class="lang-fr">Centres d'intérêt</span><span class="lang-en hidden">Interests</span><span class="lang-es hidden">Intereses</span> <span class="w-8 h-px bg-brand-ochre"></span>
+    <section id="interets" class="py-16 sm:py-24 relative z-10 border-t border-dark-border/20 bg-dark-card/10">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+            <div class="mb-10 sm:mb-16 text-center">
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-widest text-brand-ochre flex justify-center items-center gap-2">
+                    <span class="w-6 sm:w-8 h-px bg-brand-ochre"></span> 04 — <span class="lang-fr">Centres d'intérêt</span><span class="lang-en hidden">Interests</span><span class="lang-es hidden">Intereses</span> <span class="w-6 sm:w-8 h-px bg-brand-ochre"></span>
                 </span>
-                <h2 class="text-3xl font-black text-white mt-4 sm:text-4xl">
+                <h2 class="text-2xl font-black text-white mt-3 sm:mt-4 sm:text-4xl">
                     <span class="lang-fr">Sport et voyages</span><span class="lang-en hidden">Sports and Travel</span><span class="lang-es hidden">Deporte y Viajes</span>
                 </h2>
             </div>
 
-            <div class="grid gap-8 md:grid-cols-2">
+            <div class="grid gap-6 sm:gap-8 md:grid-cols-2">
                 <div class="glass-card rounded-2xl flex flex-col transition-all duration-300 hover:-translate-y-2 hover:border-brand-ochre/30 overflow-hidden">
-                    <div class="p-8 flex flex-col gap-6 flex-grow">
-                        <div class="flex items-center gap-4">
-                            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-ochre/15 text-brand-ochre">
-                                <i class="fa-solid fa-fire text-2xl"></i>
+                    <div class="p-6 sm:p-8 flex flex-col gap-4 sm:gap-6 flex-grow">
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                            <div class="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-2xl bg-brand-ochre/15 text-brand-ochre">
+                                <i class="fa-solid fa-fire text-xl sm:text-2xl"></i>
                             </div>
                             <div>
-                                <h3 class="text-xl font-extrabold text-white">
+                                <h3 class="text-lg sm:text-xl font-extrabold text-white">
                                     <span class="lang-fr">Sport et dépassement de soi</span><span class="lang-en hidden">Sports and Personal growth</span><span class="lang-es hidden">Deporte y Superación personal</span>
                                 </h3>
                             </div>
                         </div>
 
-                        <div class="flex flex-wrap gap-2 text-xs font-semibold text-brand-ochre">
-                            <span class="px-3 py-1 rounded-full bg-brand-ochre/10 border border-brand-ochre/20">Badminton (N2)</span>
-                            <span class="px-3 py-1 rounded-full bg-brand-ochre/10 border border-brand-ochre/20">Marathon</span>
-                            <span class="px-3 py-1 rounded-full bg-brand-ochre/10 border border-brand-ochre/20">Hyrox</span>
+                        <div class="flex flex-wrap gap-2 text-[10px] sm:text-xs font-semibold text-brand-ochre">
+                            <span class="px-2 sm:px-3 py-1 rounded-full bg-brand-ochre/10 border border-brand-ochre/20">Badminton (N2)</span>
+                            <span class="px-2 sm:px-3 py-1 rounded-full bg-brand-ochre/10 border border-brand-ochre/20">Marathon</span>
+                            <span class="px-2 sm:px-3 py-1 rounded-full bg-brand-ochre/10 border border-brand-ochre/20">Hyrox</span>
                         </div>
 
-                        <p class="text-sm leading-relaxed text-slate-400">
+                        <p class="text-[11px] sm:text-sm leading-relaxed text-slate-400">
                             <span class="lang-fr">La pratique du sport à haut niveau (National 2 en badminton) et la participation à des épreuves d'endurance ont forgé ma persévérance, mon ambition et une grande rigueur. Ce sont des qualités que je transpose quotidiennement dans mes missions professionnelles.</span>
                             <span class="lang-en hidden">Practicing high-level sports (National 2 in badminton) and participating in endurance events have forged my perseverance, ambition, and strong discipline. These are qualities I apply daily in my professional missions.</span>
                             <span class="lang-es hidden">La práctica del deporte de alto nivel (Nacional 2 en bádminton) y la participación en pruebas de resistencia han forjado mi perseverancia, mi ambición y un gran rigor. Son cualidades que aplico a diario en mis misiones profesionales.</span>
                         </p>
                     </div>
-                    <!-- Bannière Image Sport -->
-                    <div class="w-full h-48 border-t border-dark-border/50">
+                    <div class="w-full h-36 sm:h-48 border-t border-dark-border/50">
                         <img src="sport.png" alt="Sport" class="w-full h-full object-cover object-center opacity-80 hover:opacity-100 transition-opacity duration-300">
                     </div>
                 </div>
 
                 <div class="glass-card rounded-2xl flex flex-col transition-all duration-300 hover:-translate-y-2 hover:border-brand-blue/30 overflow-hidden">
-                    <div class="p-8 flex flex-col gap-6 flex-grow">
-                        <div class="flex items-center gap-4">
-                            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-blue/15 text-brand-blue">
-                                <i class="fa-solid fa-earth-americas text-2xl"></i>
+                    <div class="p-6 sm:p-8 flex flex-col gap-4 sm:gap-6 flex-grow">
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                            <div class="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-2xl bg-brand-blue/15 text-brand-blue">
+                                <i class="fa-solid fa-earth-americas text-xl sm:text-2xl"></i>
                             </div>
                             <div>
-                                <h3 class="text-xl font-extrabold text-white">
+                                <h3 class="text-lg sm:text-xl font-extrabold text-white">
                                     <span class="lang-fr">Voyages et ouverture culturelle</span><span class="lang-en hidden">Travel and Cultural openness</span><span class="lang-es hidden">Viajes y Apertura cultural</span>
                                 </h3>
                             </div>
                         </div>
 
-                        <p class="text-sm leading-relaxed text-slate-400">
-                            <span class="lang-fr">États-Unis, Angleterre, Espagne, Italie, Pays-Bas, Suède, Albanie, Côte d'Ivoire, Inde...<br><br>Découvrir ces différents pays a forgé ma curiosité et ma grande capacité d'adaptation. Ces immersions régulières m'ont également permis de pratiquer les langues étrangères en conditions réelles et de développer une véritable aisance pour aller vers les autres.</span>
-                            <span class="lang-en hidden">United States, England, Spain, Italy, Netherlands, Sweden, Albania, Ivory Coast, India...<br><br>Discovering these countries has shaped my curiosity and adaptability. These immersions allowed me to practice foreign languages in real conditions and develop genuine intercultural fluency to connect with others.</span>
-                            <span class="lang-es hidden">Estados Unidos, Inglaterra, España, Italia, Países Bajos, Suecia, Albania, Costa de Marfil, India...<br><br>Descubrir estos países ha forjado mi curiosidad y mi gran capacidad de adaptación. Estas inmersiones regulares me han permitido practicar idiomas en condiciones reales y desarrollar una verdadera facilidad para relacionarme con los demás.</span>
+                        <p class="text-[11px] sm:text-sm leading-relaxed text-slate-400">
+                            <span class="lang-fr">États-Unis, Angleterre, Espagne, Italie, Pays-Bas, Suède, Albanie, Côte d'Ivoire, Inde, Pérou...<br><br>Découvrir ces différents pays a forgé ma curiosité et ma grande capacité d'adaptation. Ces immersions régulières m'ont également permis de pratiquer les langues étrangères en conditions réelles et de développer une véritable aisance pour aller vers les autres.</span>
+                            <span class="lang-en hidden">United States, England, Spain, Italy, Netherlands, Sweden, Albania, Ivory Coast, India, Peru...<br><br>Discovering these countries has shaped my curiosity and adaptability. These immersions allowed me to practice foreign languages in real conditions and develop genuine intercultural fluency to connect with others.</span>
+                            <span class="lang-es hidden">Estados Unidos, Inglaterra, España, Italia, Países Bajos, Suecia, Albania, Costa de Marfil, India, Perú...<br><br>Descubrir estos países ha forjado mi curiosidad y mi gran capacidad de adaptación. Estas inmersiones regulares me han permitido practicar idiomas en condiciones reales y desarrollar una verdadera facilidad para relacionarme con los demás.</span>
                         </p>
                     </div>
-                    <!-- Bannière Image Voyage -->
-                    <div class="w-full h-48 border-t border-dark-border/50">
+                    <div class="w-full h-36 sm:h-48 border-t border-dark-border/50">
                         <img src="voyage.png" alt="Voyage" class="w-full h-full object-cover object-center opacity-80 hover:opacity-100 transition-opacity duration-300">
                     </div>
                 </div>
@@ -882,13 +881,13 @@
         </div>
     </section>
 
-    <section id="projet-pro" class="py-24 relative z-10 border-t border-dark-border/20">
-        <div class="mx-auto max-w-7xl px-6">
-            <div class="mb-16 text-center">
-                <span class="text-xs font-black uppercase tracking-widest text-brand-pin flex justify-center items-center gap-2">
-                    <span class="w-8 h-px bg-brand-pin"></span> 05 — <span class="lang-fr">Mes objectifs</span><span class="lang-en hidden">My goals</span><span class="lang-es hidden">Mis objetivos</span> <span class="w-8 h-px bg-brand-pin"></span>
+    <section id="projet-pro" class="py-16 sm:py-24 relative z-10 border-t border-dark-border/20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+            <div class="mb-10 sm:mb-16 text-center">
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-widest text-brand-pin flex justify-center items-center gap-2">
+                    <span class="w-6 sm:w-8 h-px bg-brand-pin"></span> 05 — <span class="lang-fr">Mes objectifs</span><span class="lang-en hidden">My goals</span><span class="lang-es hidden">Mis objetivos</span> <span class="w-6 sm:w-8 h-px bg-brand-pin"></span>
                 </span>
-                <h2 class="text-3xl font-black text-white mt-4 sm:text-4xl">
+                <h2 class="text-2xl font-black text-white mt-3 sm:mt-4 sm:text-4xl">
                     <span class="lang-fr">Mon projet professionnel</span><span class="lang-en hidden">Career Plan</span><span class="lang-es hidden">Proyecto profesional</span>
                 </h2>
             </div>
@@ -896,41 +895,41 @@
             <div class="grid gap-12 lg:grid-cols-12 items-start">
                 
                 <!-- Colonne Gauche : Chronologie -->
-                <div class="lg:col-span-7 space-y-10">
-                    <div class="glass-card rounded-xl p-6 border-l-4 border-l-brand-pin shadow-lg relative overflow-hidden group">
-                        <div class="absolute -right-10 -top-10 text-brand-pin/5 text-9xl group-hover:text-brand-pin/10 transition-colors"><i class="fa-solid fa-plane"></i></div>
-                        <p class="text-sm font-black text-brand-pin mb-2 relative z-10 flex items-center gap-2">
-                            <i class="fa-solid fa-plane-departure"></i> <span class="lang-fr">Départ à l'international (2026-2027)</span><span class="lang-en hidden">International Departure (2026-2027)</span><span class="lang-es hidden">Salida Internacional (2026-2027)</span>
+                <div class="lg:col-span-7 space-y-8 sm:space-y-10">
+                    <div class="glass-card rounded-xl p-5 sm:p-6 border-l-4 border-l-brand-pin shadow-lg relative overflow-hidden group">
+                        <div class="absolute -right-5 -top-5 sm:-right-10 sm:-top-10 text-brand-pin/5 text-7xl sm:text-9xl group-hover:text-brand-pin/10 transition-colors"><i class="fa-solid fa-plane"></i></div>
+                        <p class="text-xs sm:text-sm font-black text-brand-pin mb-2 relative z-10 flex items-center gap-2">
+                            <i class="fa-solid fa-plane-departure"></i> <span class="lang-fr">Séjour à l'international (2026-2027)</span><span class="lang-en hidden">International Stay (2026-2027)</span><span class="lang-es hidden">Estancia Internacional (2026-2027)</span>
                         </p>
-                        <p class="text-base text-slate-200 leading-relaxed relative z-10">
-                            <span class="lang-fr">Dans le cadre d'un Diplôme Universitaire d'Études Technologiques Internationales, je m'apprête à effectuer 2 semestres d'échange à l'Université de Lima au Pérou.</span>
-                            <span class="lang-en hidden">As part of an International Technological University Diploma, I am preparing to complete a 2-semester exchange at the University of Lima in Peru.</span>
-                            <span class="lang-es hidden">Como parte de un Diploma Universitario de Estudios Tecnológicos Internacionales, me preparo para realizar un intercambio de 2 semestres en la Universidad de Lima en Perú.</span>
+                        <p class="text-sm sm:text-base text-slate-200 leading-relaxed relative z-10">
+                            <span class="lang-fr">Dans le cadre d'un Diplôme Universitaire d'Études Technologiques Internationales, je suis actuellement en année d'échange à l'Université de Lima au Pérou.</span>
+                            <span class="lang-en hidden">As part of an International Technological University Diploma, I am currently on an exchange year at the University of Lima in Peru.</span>
+                            <span class="lang-es hidden">Como parte de un Diploma Universitario de Estudios Tecnológicos Internacionales, actualmente estoy en un año de intercambio en la Universidad de Lima en Perú.</span>
                         </p>
                     </div>
 
-                    <div class="space-y-10 pl-2 border-l border-dark-border ml-4">
-                        <div class="relative pl-8">
-                            <div class="absolute -left-5 top-0 flex h-10 w-10 items-center justify-center rounded-xl bg-brand-pin text-dark-base font-extrabold text-sm shadow-[0_0_15px_rgba(16,185,129,0.4)]">1</div>
-                            <div class="space-y-2 pt-1">
-                                <h4 class="text-lg font-bold text-white">
+                    <div class="space-y-8 sm:space-y-10 pl-2 border-l border-dark-border ml-2 sm:ml-4">
+                        <div class="relative pl-6 sm:pl-8">
+                            <div class="absolute -left-4 sm:-left-5 top-0 flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-brand-pin text-dark-base font-extrabold text-xs sm:text-sm shadow-[0_0_15px_rgba(16,185,129,0.4)]">1</div>
+                            <div class="space-y-1 sm:space-y-2 pt-1">
+                                <h4 class="text-base sm:text-lg font-bold text-white">
                                     <span class="lang-fr">Objectif à court terme (Sept. 2027)</span><span class="lang-en hidden">Short-term goal (Sept. 2027)</span><span class="lang-es hidden">Objetivo a corto plazo (Sept. 2027)</span>
                                 </h4>
-                                <p class="text-sm text-slate-400 leading-relaxed">
-                                    <span class="lang-fr">Intégrer le Master Management et Commerce International (Parcours International Trade) à Paris, afin de pouvoir développer des compétences dans le marketing ou le pilotage de projet tout en profitant d'expériences à l'étranger.</span>
-                                    <span class="lang-en hidden">Join the Master in International Management and Trade (International Trade track) in Paris, in order to develop skills in marketing or project management while enjoying experiences abroad.</span>
-                                    <span class="lang-es hidden">Integrar el Máster en Dirección y Comercio Internacional (especialidad International Trade) en París, con el fin de desarrollar competencias en marketing o gestión de proyectos mientras disfruto de experiencias en el extranjero.</span>
+                                <p class="text-[11px] sm:text-sm text-slate-400 leading-relaxed">
+                                    <span class="lang-fr">Intégrer un master dans lequel je pourrais approfondir mes compétences linguistiques mais aussi en gestion de projet, marketing, négociation...</span>
+                                    <span class="lang-en hidden">Join a master's program where I could deepen my language skills as well as my skills in project management, marketing, negotiation...</span>
+                                    <span class="lang-es hidden">Integrar un máster en el que pudiera profundizar mis competencias lingüísticas, así como en gestión de proyectos, marketing, negociación...</span>
                                 </p>
                             </div>
                         </div>
                         
-                        <div class="relative pl-8">
-                            <div class="absolute -left-5 top-0 flex h-10 w-10 items-center justify-center rounded-xl bg-brand-pin text-dark-base font-extrabold text-sm shadow-[0_0_15px_rgba(16,185,129,0.4)]">2</div>
-                            <div class="space-y-2 pt-1">
-                                <h4 class="text-lg font-bold text-white">
+                        <div class="relative pl-6 sm:pl-8">
+                            <div class="absolute -left-4 sm:-left-5 top-0 flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-brand-pin text-dark-base font-extrabold text-xs sm:text-sm shadow-[0_0_15px_rgba(16,185,129,0.4)]">2</div>
+                            <div class="space-y-1 sm:space-y-2 pt-1">
+                                <h4 class="text-base sm:text-lg font-bold text-white">
                                     <span class="lang-fr">Objectif à moyen/long terme</span><span class="lang-en hidden">Medium/long-term goal</span><span class="lang-es hidden">Objetivo a medio/largo plazo</span>
                                 </h4>
-                                <p class="text-sm text-slate-400 leading-relaxed">
+                                <p class="text-[11px] sm:text-sm text-slate-400 leading-relaxed">
                                     <span class="lang-fr">Rejoindre une entreprise dans laquelle je pourrais avoir des responsabilités et mettre à profit toutes mes compétences développées au cours de mes études ainsi que lors de mes expériences.</span>
                                     <span class="lang-en hidden">Join a company where I could have responsibilities and leverage all the skills developed during my studies as well as my professional experiences.</span>
                                     <span class="lang-es hidden">Unirme a una empresa en la que pueda tener responsabilidades y aprovechar todas las competencias desarrolladas durante mis estudios así como en mis experiencias profesionales.</span>
@@ -941,16 +940,20 @@
                 </div>
 
                 <!-- Colonne Droite : Sujet de Mémoire -->
-                <div class="lg:col-span-5 flex flex-col items-center lg:items-start lg:pl-10 mt-8 lg:mt-0 border-l-0 lg:border-l border-dark-border">
-                    <p class="text-[11px] text-brand-blue font-bold uppercase tracking-widest mb-3 flex items-center gap-2">
+                <div class="lg:col-span-5 flex flex-col items-center lg:items-start lg:pl-10 mt-4 lg:mt-0 border-l-0 lg:border-l border-dark-border">
+                    <p class="text-[10px] sm:text-[11px] text-brand-blue font-bold uppercase tracking-widest mb-2 sm:mb-3 flex items-center gap-2">
                         <span class="lang-fr">Sujet de Mémoire (BUT)</span><span class="lang-en hidden">Thesis Subject (Bachelor)</span><span class="lang-es hidden">Tema de Tesina (Grado)</span>
                     </p>
-                    <p class="text-sm font-semibold text-slate-200 mb-8 italic leading-relaxed">
+                    <p class="text-xs sm:text-sm font-semibold text-slate-200 mb-4 italic leading-relaxed text-center lg:text-left">
                         <span class="lang-fr">« Le marketing digital comme levier de rééquilibrage des flux touristiques »</span>
                         <span class="lang-en hidden">"Digital marketing as a lever to rebalance tourist flows"</span>
                         <span class="lang-es hidden">"El marketing digital como palanca para reequilibrar los flujos turísticos"</span>
                     </p>
-                    <div class="rounded-xl overflow-hidden shadow-2xl relative transition-transform hover:-translate-y-2 duration-300 w-full max-w-sm">
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-2 sm:gap-3 mb-6 sm:mb-8">
+                        <span class="text-[11px] sm:text-xs font-bold text-brand-pin bg-brand-pin/10 border border-brand-pin/20 px-2 sm:px-3 py-1.5 rounded-full"><span class="lang-fr">Écrit</span><span class="lang-en hidden">Written</span><span class="lang-es hidden">Escrito</span> : 13/20</span>
+                        <span class="text-[11px] sm:text-xs font-bold text-brand-pin bg-brand-pin/10 border border-brand-pin/20 px-2 sm:px-3 py-1.5 rounded-full"><span class="lang-fr">Oral</span><span class="lang-en hidden">Oral</span><span class="lang-es hidden">Oral</span> : 15/20</span>
+                    </div>
+                    <div class="rounded-xl overflow-hidden shadow-2xl relative transition-transform hover:-translate-y-2 duration-300 w-full max-w-sm px-4 sm:px-0">
                         <img src="1.png" alt="Couverture Mémoire" class="w-full h-auto object-cover rounded-xl border border-dark-border">
                     </div>
                 </div>
@@ -959,65 +962,62 @@
         </div>
     </section>
 
-    <section id="cv" class="py-24 relative z-10 border-t border-dark-border/20 bg-dark-card/5">
-        <div class="mx-auto max-w-7xl px-6">
-            <div class="flex flex-col items-center text-center space-y-4 mb-12">
-                <span class="text-xs font-black uppercase tracking-widest text-brand-pin flex items-center gap-2">
-                    <span class="w-8 h-px bg-brand-pin"></span> 06 — <span class="lang-fr">Mon parcours en une page</span><span class="lang-en hidden">My background in one page</span><span class="lang-es hidden">Mi trayectoria en una página</span> <span class="w-8 h-px bg-brand-pin"></span>
+    <section id="cv" class="py-16 sm:py-24 relative z-10 border-t border-dark-border/20 bg-dark-card/5">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+            <div class="flex flex-col items-center text-center space-y-3 sm:space-y-4 mb-8 sm:mb-12">
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-widest text-brand-pin flex items-center gap-2">
+                    <span class="w-6 sm:w-8 h-px bg-brand-pin"></span> 06 — <span class="lang-fr">Mon parcours en une page</span><span class="lang-en hidden">My background in one page</span><span class="lang-es hidden">Mi trayectoria en una página</span> <span class="w-6 sm:w-8 h-px bg-brand-pin"></span>
                 </span>
-                <h2 class="text-3xl font-black text-white sm:text-4xl">
+                <h2 class="text-2xl font-black text-white sm:text-4xl">
                     <span class="lang-fr">Mon CV</span><span class="lang-en hidden">My Resume</span><span class="lang-es hidden">Mi CV</span>
                 </h2>
-                <a id="cv-download-btn" href="cv-fr.pdf" download class="inline-flex items-center gap-2 rounded-xl border border-brand-pin bg-brand-pin/10 px-8 py-4 text-sm font-bold text-brand-pin transition hover:bg-brand-pin hover:text-dark-base shadow-[0_0_20px_rgba(16,185,129,0.2)] mt-4">
+                <a id="cv-download-btn" href="Francais.jpg" download class="inline-flex items-center gap-2 rounded-xl border border-brand-pin bg-brand-pin/10 px-6 sm:px-8 py-3 sm:py-4 text-xs sm:text-sm font-bold text-brand-pin transition hover:bg-brand-pin hover:text-dark-base shadow-[0_0_20px_rgba(16,185,129,0.2)] mt-4">
                     <i class="fa-solid fa-download"></i> 
-                    <span class="lang-fr">Télécharger en PDF</span><span class="lang-en hidden">Download PDF</span><span class="lang-es hidden">Descargar en PDF</span>
+                    <span class="lang-fr">Télécharger en image</span><span class="lang-en hidden">Download Image</span><span class="lang-es hidden">Descargar imagen</span>
                 </a>
             </div>
 
-            <div class="mx-auto max-w-4xl rounded-2xl overflow-hidden border border-dark-border shadow-[0_0_30px_rgba(0,0,0,0.5)] bg-white relative h-[800px]">
-                <iframe id="cv-iframe-display" src="cv-fr.pdf#toolbar=0&view=FitH" class="absolute inset-0 w-full h-full border-none"></iframe>
+            <!-- Affichage du CV -->
+            <div class="mx-auto max-w-4xl rounded-xl sm:rounded-2xl overflow-hidden border border-dark-border shadow-[0_0_30px_rgba(0,0,0,0.5)] bg-white relative h-auto p-2 sm:p-4 md:p-8">
+                <img id="cv-image-display" src="Francais.jpg" alt="CV" class="w-full h-auto object-contain shadow-sm border border-slate-200">
             </div>
         </div>
     </section>
 
-    <section id="contact" class="py-24 relative z-10 border-t border-dark-border/20">
-        <div class="mx-auto max-w-7xl px-6">
-            <div class="max-w-3xl mx-auto space-y-6 text-center">
-                <span class="text-xs font-black uppercase tracking-widest text-brand-pin flex justify-center items-center gap-2">
-                    <span class="w-8 h-px bg-brand-pin"></span> 07 — <span class="lang-fr">Échangeons</span><span class="lang-en hidden">Let's talk</span><span class="lang-es hidden">Hablemos</span> <span class="w-8 h-px bg-brand-pin"></span>
+    <section id="contact" class="py-16 sm:py-24 relative z-10 border-t border-dark-border/20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+            <div class="max-w-3xl mx-auto space-y-4 sm:space-y-6 text-center">
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-widest text-brand-pin flex justify-center items-center gap-2">
+                    <span class="w-6 sm:w-8 h-px bg-brand-pin"></span> 07 — <span class="lang-fr">Échangeons</span><span class="lang-en hidden">Let's talk</span><span class="lang-es hidden">Hablemos</span> <span class="w-6 sm:w-8 h-px bg-brand-pin"></span>
                 </span>
-                <h2 class="text-4xl font-black text-white sm:text-5xl">
+                <h2 class="text-3xl font-black text-white sm:text-5xl">
                     <span class="lang-fr">Me contacter</span><span class="lang-en hidden">Contact me</span><span class="lang-es hidden">Contáctame</span>
                 </h2>
-                <p class="text-base leading-relaxed text-slate-400 max-w-2xl mx-auto">
+                <p class="text-[11px] sm:text-base leading-relaxed text-slate-400 max-w-2xl mx-auto px-4 sm:px-0">
                     <span class="lang-fr">Je serai disponible pour de nouvelles opportunités à partir de <strong class="text-white font-medium">septembre 2027</strong>. N'hésitez pas à me contacter dès maintenant pour en discuter.</span>
                     <span class="lang-en hidden">I will be available for new opportunities starting <strong class="text-white font-medium">September 2027</strong>. Feel free to contact me now to discuss.</span>
                     <span class="lang-es hidden">Estaré disponible para nuevas oportunidades a partir de <strong class="text-white font-medium">septiembre de 2027</strong>. No dude en ponerse en contacto conmigo ahora para hablar.</span>
                 </p>
 
-                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 pt-12">
-                    <a href="mailto:mathiam.taylor@gmail.com" class="glass-card flex flex-col items-center gap-4 rounded-2xl p-8 transition-all hover:-translate-y-2 hover:border-brand-pin/50">
-                        <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-brand-pin/15 text-brand-pin"><i class="fa-solid fa-envelope text-2xl"></i></div>
-                        <span class="text-xs font-semibold text-slate-300 break-all">mathiam.taylor<br>@gmail.com</span>
+                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 pt-8 sm:pt-12">
+                    <a href="mailto:mathiam.taylor@gmail.com" class="glass-card flex flex-col items-center gap-3 sm:gap-4 rounded-xl sm:rounded-2xl p-6 sm:p-8 transition-all hover:-translate-y-2 hover:border-brand-pin/50">
+                        <div class="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-xl bg-brand-pin/15 text-brand-pin"><i class="fa-solid fa-envelope text-xl sm:text-2xl"></i></div>
+                        <span class="text-[11px] sm:text-xs font-semibold text-slate-300 break-all">mathiam.taylor<br>@gmail.com</span>
                     </a>
-                    <a href="tel:0772308939" class="glass-card flex flex-col items-center gap-4 rounded-2xl p-8 transition-all hover:-translate-y-2 hover:border-brand-pin/50">
-                        <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-brand-pin/15 text-brand-pin"><i class="fa-solid fa-phone text-2xl"></i></div>
-                        <span class="text-xs font-semibold text-slate-300">+33 7 72 30 89 39</span>
+                    <a href="https://www.linkedin.com/in/mathiam-taylor/" target="_blank" class="glass-card flex flex-col items-center gap-3 sm:gap-4 rounded-xl sm:rounded-2xl p-6 sm:p-8 transition-all hover:-translate-y-2 hover:border-brand-pin/50">
+                        <div class="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-xl bg-brand-pin/15 text-brand-pin"><i class="fa-brands fa-linkedin-in text-xl sm:text-2xl"></i></div>
+                        <span class="text-[11px] sm:text-xs font-semibold text-slate-300">Mathiam Taylor<br>LinkedIn</span>
                     </a>
-                    <a href="https://www.linkedin.com/in/mathiam-taylor/" target="_blank" class="glass-card flex flex-col items-center gap-4 rounded-2xl p-8 transition-all hover:-translate-y-2 hover:border-brand-pin/50">
-                        <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-brand-pin/15 text-brand-pin"><i class="fa-brands fa-linkedin-in text-2xl"></i></div>
-                        <span class="text-xs font-semibold text-slate-300">Mathiam Taylor<br>LinkedIn</span>
-                    </a>
-                    <div class="glass-card flex flex-col items-center gap-4 rounded-2xl p-8 transition-all hover:-translate-y-2 hover:border-brand-pin/50">
-                        <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-slate-700/50 text-slate-400"><i class="fa-solid fa-location-dot text-2xl"></i></div>
-                        <span class="text-xs font-semibold text-slate-300">Dax (40) <br> Bordeaux (33)</span>
+                    <div class="glass-card flex flex-col items-center gap-3 sm:gap-4 rounded-xl sm:rounded-2xl p-6 sm:p-8 transition-all hover:-translate-y-2 hover:border-brand-pin/50">
+                        <div class="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-xl bg-slate-700/50 text-slate-400"><i class="fa-solid fa-location-dot text-xl sm:text-2xl"></i></div>
+                        <span class="text-[11px] sm:text-xs font-semibold text-slate-300 text-center">Dax (40) <br> Bordeaux (33) <br> Lima (Pérou)</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer class="bg-dark-base py-10 text-center text-xs font-medium tracking-wide text-slate-500 border-t border-dark-border/40 relative z-10">
+    <footer class="bg-dark-base py-8 sm:py-10 text-center text-[10px] sm:text-xs font-medium tracking-wide text-slate-500 border-t border-dark-border/40 relative z-10">
         <p>&copy; 2026 Mathiam Taylor — Portfolio.</p>
     </footer>
 
@@ -1074,18 +1074,20 @@
             }
         });
 
+        // Tabs logic
         function switchTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
             document.getElementById(tabId).classList.remove('hidden');
 
             document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.className = "tab-btn px-4 py-2.5 rounded-xl text-xs font-bold border border-dark-border bg-dark-card/50 text-slate-400 hover:text-white transition hover:bg-dark-card";
+                btn.className = "tab-btn px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-bold border border-dark-border bg-dark-card/50 text-slate-400 hover:text-white transition hover:bg-dark-card flex-grow sm:flex-grow-0 text-center justify-center";
             });
 
             const activeBtn = document.getElementById('btn-' + tabId);
-            activeBtn.className = "tab-btn active px-4 py-2.5 rounded-xl text-xs font-bold border border-brand-pin bg-brand-pin/15 text-brand-pin transition hover:bg-brand-pin/20";
+            activeBtn.className = "tab-btn active px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-bold border border-brand-pin bg-brand-pin/15 text-brand-pin transition hover:bg-brand-pin/20 flex-grow sm:flex-grow-0 text-center justify-center";
         }
 
+        // Mobile Menu logic
         const menuBtn = document.getElementById('menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
 
@@ -1101,11 +1103,11 @@
             });
         });
 
+        // Language Switcher logic
         function switchLanguage(lang) {
             document.querySelectorAll('.lang-fr, .lang-en, .lang-es').forEach(el => el.classList.add('hidden'));
             document.querySelectorAll('.lang-' + lang).forEach(el => el.classList.remove('hidden'));
 
-            // Handle lang button styles (needs to respect current scroll state for light/dark)
             const isScrolled = window.scrollY > 50;
 
             document.querySelectorAll('.lang-btn').forEach(btn => {
@@ -1116,22 +1118,23 @@
                     btn.classList.add('text-slate-500', 'hover:text-slate-900');
                 }
             });
+            
             const activeBtn = document.getElementById('btn-' + lang);
             activeBtn.classList.remove('text-slate-400', 'hover:text-white', 'text-slate-500', 'hover:text-slate-900');
             activeBtn.classList.add('bg-brand-pin', 'text-white');
 
-            const cvIframe = document.getElementById('cv-iframe-display');
+            const cvImg = document.getElementById('cv-image-display');
             const cvBtn = document.getElementById('cv-download-btn');
             
             if(lang === 'fr') {
-                cvIframe.src = 'cv-fr.pdf#toolbar=0&view=FitH';
-                cvBtn.href = 'cv-fr.pdf';
+                cvImg.src = 'Francais.jpg';
+                cvBtn.href = 'Francais.jpg';
             } else if (lang === 'en') {
-                cvIframe.src = 'cv-en.pdf#toolbar=0&view=FitH';
-                cvBtn.href = 'cv-en.pdf';
+                cvImg.src = 'Anglais.jpg';
+                cvBtn.href = 'Anglais.jpg';
             } else if (lang === 'es') {
-                cvIframe.src = 'cv-es.pdf#toolbar=0&view=FitH';
-                cvBtn.href = 'cv-es.pdf';
+                cvImg.src = 'Espagnol.jpg';
+                cvBtn.href = 'Espagnol.jpg';
             }
         }
     </script>
