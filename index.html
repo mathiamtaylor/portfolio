@@ -259,85 +259,86 @@
     <!-- 01 — Présentation (Triptyque Qui suis-je ?) -->
     <section id="about" class="py-16 sm:py-24 lg:py-32 relative z-10">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
-            <div class="mb-10 sm:mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-                <div>
-                    <span class="text-[10px] sm:text-xs font-black uppercase tracking-widest text-brand-pin flex items-center gap-2">
-                        <span class="w-6 sm:w-8 h-px bg-brand-pin"></span> 01 — <span class="lang-fr">Identité</span><span class="lang-en hidden">Identity</span><span class="lang-es hidden">Identidad</span>
-                    </span>
-                    <h2 class="text-2xl font-black text-white mt-3 sm:mt-4 sm:text-4xl">
-                        <span class="lang-fr">Qui suis-je ?</span>
-                        <span class="lang-en hidden">Who am I?</span>
-                        <span class="lang-es hidden">¿Quién soy?</span>
-                    </h2>
-                </div>
-                <p class="max-w-md text-xs sm:text-sm text-slate-400">
-                    <span class="lang-fr">Trois facettes complémentaires qui structurent ma manière de travailler et de décider.</span>
-                    <span class="lang-en hidden">Three complementary facets that structure how I work and decide.</span>
-                    <span class="lang-es hidden">Tres facetas complementarias que estructuran mi forma de trabajar y decidir.</span>
-                </p>
+            <div class="mb-10 sm:mb-12">
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-widest text-brand-pin flex items-center gap-2">
+                    <span class="w-6 sm:w-8 h-px bg-brand-pin"></span> 01 — <span class="lang-fr">Identité</span><span class="lang-en hidden">Identity</span><span class="lang-es hidden">Identidad</span>
+                </span>
+                <h2 class="text-2xl font-black text-white mt-3 sm:mt-4 sm:text-4xl">
+                    <span class="lang-fr">Qui suis-je ?</span>
+                    <span class="lang-en hidden">Who am I?</span>
+                    <span class="lang-es hidden">¿Quién soy?</span>
+                </h2>
             </div>
 
             <div class="grid gap-6 md:grid-cols-3">
-                <!-- Carte 1 : Corporate -->
-                <article class="glass-card group overflow-hidden rounded-2xl transition hover:border-brand-blue/50">
-                    <div class="relative h-56 overflow-hidden bg-dark-base">
-                        <img src="micro.png" alt="Mathiam Taylor en contexte professionnel" class="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105" />
-                        <div class="absolute inset-0 bg-gradient-to-t from-dark-card via-transparent to-transparent"></div>
+                <!-- Carte 1 : Parcours professionnel (format portrait adapté à micro.png) -->
+                <article class="glass-card group flex flex-col overflow-hidden rounded-2xl transition hover:border-brand-blue/50">
+                    <div class="relative aspect-[4/5] w-full overflow-hidden bg-dark-base">
+                        <img src="micro.png" alt="Mathiam Taylor en contexte professionnel" class="h-full w-full object-cover object-center transition duration-500 group-hover:scale-105" />
+                        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-dark-card/90 via-dark-card/20 to-transparent"></div>
                     </div>
-                    <div class="p-6">
-                        <span class="inline-block rounded-full bg-brand-blue/15 px-3 py-1 text-xs font-semibold text-brand-blue">Corporate</span>
-                        <h3 class="mt-3 text-xl font-bold text-white">
-                            <span class="lang-fr">Rigueur d'exécution</span><span class="lang-en hidden">Execution rigor</span><span class="lang-es hidden">Rigor de ejecución</span>
+                    <div class="flex flex-grow flex-col p-6">
+                        <h3 class="text-xl font-bold text-white">
+                            <span class="lang-fr">Parcours professionnel</span>
+                            <span class="lang-en hidden">Professional background</span>
+                            <span class="lang-es hidden">Trayectoria profesional</span>
                         </h3>
                         <p class="mt-2 text-sm leading-relaxed text-slate-300">
-                            <span class="lang-fr">Du pilotage de campagnes paid à la relation client, je cherche l'utilité mesurable avant l'effet d'annonce.</span>
-                            <span class="lang-en hidden">From paid campaigns to client relations, I prioritize measurable utility over hype.</span>
-                            <span class="lang-es hidden">De las campañas de pago a la atención al cliente, busco utilidad medible antes que artificio.</span>
+                            <span class="lang-fr">J'aime m'investir dans des projets concrets, de la réflexion initiale jusqu'à leur mise en œuvre. Mes différentes expériences m'ont appris à être polyvalent, rigoureux et à m'adapter rapidement à de nouveaux environnements.</span>
+                            <span class="lang-en hidden">I enjoy getting involved in concrete projects, from initial reflection to execution. My various experiences have taught me to be versatile, thorough, and quick to adapt to new environments.</span>
+                            <span class="lang-es hidden">Me gusta implicarme en proyectos concretos, desde la reflexión inicial hasta su puesta en marcha. Mis diferentes experiencias me han enseñado a ser versátil, riguroso y a adaptarme rápidamente a nuevos entornos.</span>
                         </p>
                     </div>
                 </article>
 
-                <!-- Carte 2 : Voyages -->
-                <article class="glass-card group overflow-hidden rounded-2xl transition hover:border-brand-pin/50">
-                    <div class="relative h-56 overflow-hidden bg-dark-base">
-                        <img src="patagonie.jpeg" alt="Voyage et trekking en Patagonie" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-                        <div class="absolute inset-0 bg-gradient-to-t from-dark-card via-transparent to-transparent"></div>
+                <!-- Carte 2 : Voyages & ouverture culturelle (format portrait adapté à patagonie.jpeg) -->
+                <article class="glass-card group flex flex-col overflow-hidden rounded-2xl transition hover:border-brand-pin/50">
+                    <div class="relative aspect-[4/5] w-full overflow-hidden bg-dark-base">
+                        <img src="patagonie.jpeg" alt="Voyage et trekking en Patagonie" class="h-full w-full object-cover object-center transition duration-500 group-hover:scale-105" />
+                        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-dark-card/90 via-dark-card/20 to-transparent"></div>
                     </div>
-                    <div class="p-6">
-                        <span class="inline-block rounded-full bg-brand-pin/15 px-3 py-1 text-xs font-semibold text-brand-pin">
-                            <span class="lang-fr">Voyages</span><span class="lang-en hidden">Travel</span><span class="lang-es hidden">Viajes</span>
-                        </span>
-                        <h3 class="mt-3 text-xl font-bold text-white">
-                            <span class="lang-fr">Lecture multiculturelle</span><span class="lang-en hidden">Multicultural lens</span><span class="lang-es hidden">Lectura multicultural</span>
+                    <div class="flex flex-grow flex-col p-6">
+                        <h3 class="text-xl font-bold text-white">
+                            <span class="lang-fr">Voyages & ouverture culturelle</span>
+                            <span class="lang-en hidden">Travel & cultural openness</span>
+                            <span class="lang-es hidden">Viajes y apertura cultural</span>
                         </h3>
                         <p class="mt-2 text-sm leading-relaxed text-slate-300">
-                            <span class="lang-fr">Les treks et séjours prolongés m'ont appris à adapter mon discours, lire les usages locaux et garder le sens de l'orientation.</span>
-                            <span class="lang-en hidden">Treks and extended stays taught me to adapt my message, read local customs, and stay oriented.</span>
-                            <span class="lang-es hidden">Las rutas y estancias largas me enseñaron a adaptar el discurso, leer códigos locales y mantener el rumbo.</span>
+                            <span class="lang-fr">Vivre à l'étranger et voyager en autonomie m'ont appris à m'adapter vite et à sortir de ma zone de confort. C'est ce qui nourrit ma curiosité, ma pratique des langues et mon aisance dans des environnements variés.</span>
+                            <span class="lang-en hidden">Living abroad and traveling independently taught me to adapt quickly and step out of my comfort zone. This fuels my curiosity, language practice, and ease in diverse environments.</span>
+                            <span class="lang-es hidden">Vivir en el extranjero y viajar de forma autónoma me han enseñado a adaptarme rápido y salir de mi zona de confort. Es lo que alimenta mi curiosidad, mi práctica de idiomas y mi soltura en entornos variados.</span>
                         </p>
                     </div>
                 </article>
 
-                <!-- Carte 3 : Sport -->
-                <article class="glass-card group overflow-hidden rounded-2xl transition hover:border-brand-ochre/50">
-                    <div class="relative h-56 overflow-hidden bg-dark-base">
-                        <img src="pau.jpeg" alt="Mathiam Taylor en match de badminton" class="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105" />
-                        <div class="absolute inset-0 bg-gradient-to-t from-dark-card via-transparent to-transparent"></div>
+                <!-- Carte 3 : Sport & compétition (format portrait + cadrage bas pour montrer l'action sur pau.jpeg) -->
+                <article class="glass-card group flex flex-col overflow-hidden rounded-2xl transition hover:border-brand-ochre/50">
+                    <div class="relative aspect-[4/5] w-full overflow-hidden bg-dark-base">
+                        <img src="pau.jpeg" alt="Mathiam Taylor en match de badminton" class="h-full w-full object-cover object-[50%_85%] transition duration-500 group-hover:scale-105" />
+                        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-dark-card/90 via-dark-card/20 to-transparent"></div>
                     </div>
-                    <div class="p-6">
-                        <span class="inline-block rounded-full bg-brand-ochre/15 px-3 py-1 text-xs font-semibold text-brand-ochre">
-                            <span class="lang-fr">Sport</span><span class="lang-en hidden">Sports</span><span class="lang-es hidden">Deporte</span>
-                        </span>
-                        <h3 class="mt-3 text-xl font-bold text-white">
-                            <span class="lang-fr">Endurance lucide</span><span class="lang-en hidden">Clear-headed endurance</span><span class="lang-es hidden">Resistencia lúcida</span>
+                    <div class="flex flex-grow flex-col p-6">
+                        <h3 class="text-xl font-bold text-white">
+                            <span class="lang-fr">Sport & compétition</span>
+                            <span class="lang-en hidden">Sports & competition</span>
+                            <span class="lang-es hidden">Deporte y competición</span>
                         </h3>
                         <p class="mt-2 text-sm leading-relaxed text-slate-300">
-                            <span class="lang-fr">Le sport en compétition et l'endurance m'ont appris à rester régulier, à gérer la pression et à progresser sur la durée.</span>
-                            <span class="lang-en hidden">Competitive sports and endurance taught me to stay consistent, handle pressure, and progress over time.</span>
-                            <span class="lang-es hidden">El deporte competitivo y la resistencia me enseñaron a ser constante, manejar la presión y avanzar a largo plazo.</span>
+                            <span class="lang-fr">Entre le badminton au niveau national, le marathon et l'Hyrox, le sport rythme mon quotidien. Il m'a transmis le goût de l'effort, la gestion de la pression et la régularité nécessaire pour atteindre mes objectifs.</span>
+                            <span class="lang-en hidden">Between national-level badminton, marathon running, and Hyrox, sports set the pace of my daily life. They taught me the value of effort, handling pressure, and the consistency needed to reach my goals.</span>
+                            <span class="lang-es hidden">Entre el bádminton a nivel nacional, el maratón y el Hyrox, el deporte marca el ritmo de mi día a día. Me ha transmitido el gusto por el esfuerzo, la gestión de la presión y la constancia necesaria para alcanzar mis objetivos.</span>
                         </p>
                     </div>
                 </article>
+            </div>
+
+            <!-- Conclusion sur la complémentarité et l'équilibre -->
+            <div class="mt-10 sm:mt-12 text-center">
+                <p class="mx-auto max-w-3xl text-sm sm:text-base font-medium leading-relaxed text-slate-300">
+                    <span class="lang-fr">Ces trois piliers se complètent au quotidien et s'alimentent les uns les autres pour m'apporter l'équilibre dont j'ai besoin dans mes projets.</span>
+                    <span class="lang-en hidden">These three pillars complement each other every day and feed into one another to give me the balance I need in my projects.</span>
+                    <span class="lang-es hidden">Estos tres pilares se complementan en el día a día y se retroalimentan para aportarme el equilibrio que necesito en mis proyectos.</span>
+                </p>
             </div>
         </div>
     </section>
