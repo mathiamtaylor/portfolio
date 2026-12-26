@@ -219,43 +219,25 @@
                 </div>
             </div>
 
-            <!-- Colonne Droite : Collage 3D en perspective (3 facettes, sans cadres) -->
-            <div class="lg:col-span-5 w-full collage-scene relative h-[360px] sm:h-[450px] lg:h-[490px] mt-6 lg:mt-0">
+            <!-- Colonne Droite : Collage 3D en perspective (agrandi, sans texte) -->
+            <div class="lg:col-span-5 w-full collage-scene relative h-[400px] sm:h-[500px] lg:h-[540px] mt-6 lg:mt-0">
                 
                 <!-- Halo lumineux subtil en arrière-plan pour accentuer le relief -->
-                <div class="absolute inset-8 bg-gradient-to-tr from-brand-pin/15 via-brand-blue/15 to-brand-ochre/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute inset-6 bg-gradient-to-tr from-brand-pin/15 via-brand-blue/15 to-brand-ochre/15 rounded-full blur-3xl pointer-events-none"></div>
 
-                <!-- 1. L'aventurier (en haut à gauche, incliné vers la gauche, arrière-plan) -->
-                <div class="collage-item absolute top-2 left-1 sm:left-2 w-[50%] sm:w-[48%] aspect-[4/3] rounded-2xl overflow-hidden z-10 cursor-pointer" style="transform: rotate(-6deg);">
-                    <img src="vicha.png" alt="Aventurier" class="w-full h-full object-cover">
-                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/75 via-slate-900/20 to-transparent p-2.5 sm:p-3">
-                        <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold tracking-wide text-white/95">
-                            <i class="fa-solid fa-mountain-sun text-brand-ochre"></i>
-                            <span class="lang-fr">L'aventurier</span><span class="lang-en hidden">The Explorer</span><span class="lang-es hidden">El aventurero</span>
-                        </span>
-                    </div>
+                <!-- 1. Aventure (en haut à gauche, arrière-plan) -->
+                <div class="collage-item absolute top-0 left-0 sm:-left-3 w-[58%] sm:w-[56%] aspect-[4/3] rounded-2xl overflow-hidden z-10 cursor-pointer" style="transform: rotate(-6deg);">
+                    <img src="vicha.png" alt="Voyage" class="w-full h-full object-cover">
                 </div>
 
-                <!-- 2. L'étudiant (à droite, plan principal, légère inclinaison droite) -->
-                <div class="collage-item absolute top-6 sm:top-8 right-1 sm:right-2 w-[58%] sm:w-[56%] h-[78%] sm:h-[80%] rounded-2xl overflow-hidden z-20 cursor-pointer" style="transform: rotate(3deg);">
+                <!-- 2. Portrait (à droite, plan principal) -->
+                <div class="collage-item absolute top-4 sm:top-6 right-0 w-[64%] sm:w-[62%] h-[84%] sm:h-[86%] rounded-2xl overflow-hidden z-20 cursor-pointer" style="transform: rotate(3deg);">
                     <img src="IMG_4191.jpeg" alt="Mathiam Taylor" class="w-full h-full object-cover object-top">
-                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/75 via-slate-900/20 to-transparent p-3 sm:p-4">
-                        <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-bold tracking-wide text-white/95">
-                            <i class="fa-solid fa-briefcase text-brand-blue"></i>
-                            <span class="lang-fr">L'étudiant</span><span class="lang-en hidden">The Student</span><span class="lang-es hidden">El estudiante</span>
-                        </span>
-                    </div>
                 </div>
 
-                <!-- 3. Le sportif (en bas à gauche, chevauche le portrait au premier plan) -->
-                <div class="collage-item absolute bottom-2 sm:bottom-3 left-4 sm:left-6 w-[52%] sm:w-[50%] aspect-[4/3] rounded-2xl overflow-hidden z-30 cursor-pointer" style="transform: rotate(-3deg);">
-                    <img src="42.png" alt="Sportif" class="w-full h-full object-cover">
-                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/75 via-slate-900/20 to-transparent p-2.5 sm:p-3">
-                        <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold tracking-wide text-white/95">
-                            <i class="fa-solid fa-person-running text-brand-pin"></i>
-                            <span class="lang-fr">Le sportif</span><span class="lang-en hidden">The Athlete</span><span class="lang-es hidden">El deportista</span>
-                        </span>
-                    </div>
+                <!-- 3. Sport (en bas à gauche, premier plan) -->
+                <div class="collage-item absolute bottom-0 left-2 sm:left-3 w-[60%] sm:w-[58%] aspect-[4/3] rounded-2xl overflow-hidden z-30 cursor-pointer" style="transform: rotate(-3deg);">
+                    <img src="42.png" alt="Sport" class="w-full h-full object-cover">
                 </div>
 
             </div>
