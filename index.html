@@ -16,13 +16,14 @@
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif']
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif']
                     }
                 }
             }
         }
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,400;1,500;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <style>
@@ -67,6 +68,18 @@
         .menu-open .line-1 { transform: translateY(6px) rotate(45deg); }
         .menu-open .line-2 { opacity: 0; }
         .menu-open .line-3 { transform: translateY(-6px) rotate(-45deg); }
+
+        /* Perspective et relief pour le collage des 3 facettes */
+        .collage-scene { perspective: 1200px; }
+        .collage-item {
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease, z-index 0s;
+            box-shadow: 0 22px 45px -12px rgba(15, 23, 42, 0.35), 0 8px 18px -8px rgba(15, 23, 42, 0.2);
+        }
+        .collage-item:hover {
+            transform: translateY(-8px) scale(1.06) rotate(0deg) !important;
+            box-shadow: 0 32px 60px -12px rgba(15, 23, 42, 0.45);
+            z-index: 40 !important;
+        }
     </style>
 </head>
 <body class="text-slate-100 antialiased selection:bg-brand-pin selection:text-dark-base relative">
@@ -168,9 +181,9 @@
             <span class="lang-fr">Découverte</span><span class="lang-en hidden">Discovery</span><span class="lang-es hidden">Descubrimiento</span>
         </a>
 
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 w-full grid lg:grid-cols-12 gap-8 sm:gap-10 items-center relative z-10">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 w-full grid lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
             
-            <!-- Colonne Gauche : Texte -->
+            <!-- Colonne Gauche : Titre + Citation éditoriale -->
             <div class="lg:col-span-7 flex flex-col items-start text-left">
                 <span class="inline-flex items-center gap-2 rounded-full border border-brand-pin bg-brand-pin/10 px-3 sm:px-4 py-1.5 text-[10px] sm:text-[11px] font-bold tracking-wider text-brand-pin mb-6 shadow-sm">
                     <span class="h-2 w-2 rounded-full bg-brand-pin animate-pulse shrink-0"></span>
@@ -179,39 +192,72 @@
                     <span class="lang-es hidden">Disponible desde septiembre de 2027</span>
                 </span>
 
-                <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight text-slate-900 leading-[1.1] sm:leading-none mb-4 sm:mb-6">
+                <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight text-slate-900 leading-[1.1] sm:leading-none mb-6 sm:mb-8">
                     Mathiam <br class="block sm:hidden"><span class="bg-gradient-to-r from-brand-pin to-brand-blue bg-clip-text text-transparent">Taylor</span>
                 </h1>
                 
-                <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl font-medium">
-                    <span class="lang-fr">
-                        Actuellement en année d'échange à la Universidad de Lima (filières Marketing et Negocios Internacionales) dans le cadre d'un DU d'Études Technologiques Internationales (DUETI) à l'Université de Bordeaux, je suis diplômé d'un BUT Techniques de Commercialisation, Parcours Marketing Digital, E-Business et Entrepreneuriat, à l'IUT de Bordeaux. Compétiteur dans l'âme, ma pratique du sport de haut niveau ainsi que mon expérience à l'international forgent au quotidien une détermination, une rigueur et une adaptabilité à toute épreuve que je mets directement au service de mes projets.
-                    </span>
-                    <span class="lang-en hidden">
-                        Currently on an exchange year at the Universidad de Lima (Marketing and International Business tracks) as part of an International Technological University Diploma (DUETI) from the University of Bordeaux, I graduated with a Bachelor's in Business and Marketing (BUT TC), specializing in Digital Marketing, E-Business, and Entrepreneurship, from the IUT of Bordeaux. A competitor at heart, my high-level sports practice and international experience forge daily an unfailing determination, rigor, and adaptability that I directly put to work in my projects.
-                    </span>
-                    <span class="lang-es hidden">
-                        Actualmente en un año de intercambio en la Universidad de Lima (especialidades Marketing y Negocios Internacionales) como parte de un Diploma Universitario de Estudios Tecnológicos Internacionales (DUETI) de la Universidad de Burdeos, soy graduado en Técnicas de Comercialización (BUT TC), especialidad en Marketing Digital, E-Business y Emprendimiento, del IUT de Burdeos. Competidor de corazón, mi práctica de deporte de alto nivel y mi experiencia internacional forjan a diario una determinación, un rigor y una adaptabilidad inquebrantables que pongo directamente al servicio de mis proyectos.
-                    </span>
-                </p>
+                <!-- Bloc Citation -->
+                <blockquote class="relative max-w-2xl pl-5 sm:pl-7 pr-4 py-2 border-l-2 border-brand-pin/60">
+                    <span aria-hidden="true" class="font-serif text-5xl sm:text-6xl leading-none text-brand-pin/25 select-none absolute -top-4 left-2 sm:left-3">“</span>
+                    <p class="font-serif italic text-[15px] sm:text-[17px] text-slate-700 leading-[1.75] relative z-10">
+                        <span class="lang-fr">
+                            Actuellement en année d'échange à la Universidad de Lima pour étudier le marketing et le commerce international dans le cadre du DUETI de l'Université de Bordeaux, je suis diplômé d'un BUT Techniques de Commercialisation, parcours Marketing Digital, E-Business et Entrepreneuriat, à l'IUT de Bordeaux. Compétiteur dans l'âme, ma pratique du sport au niveau national ainsi que mon expérience à l'international forgent au quotidien une détermination, une rigueur et une adaptabilité à toute épreuve que je mets directement au service de mes projets.
+                        </span>
+                        <span class="lang-en hidden">
+                            Currently on an exchange year at the Universidad de Lima studying marketing and international business through the DUETI program at the University of Bordeaux, I hold a Bachelor's degree in Business and Marketing specializing in Digital Marketing, E-Business, and Entrepreneurship from the IUT of Bordeaux. A competitor at heart, my national-level sports practice and international experience forge daily an unfailing determination, rigor, and adaptability that I bring directly to my projects.
+                        </span>
+                        <span class="lang-es hidden">
+                            Actualmente en un año de intercambio en la Universidad de Lima para estudiar marketing y negocios internacionales en el marco del programa DUETI de la Universidad de Burdeos, soy graduado en Técnicas de Comercialización, especialidad en Marketing Digital, E-Business y Emprendimiento, por el IUT de Burdeos. Competidor de corazón, mi práctica del deporte a nivel nacional y mi experiencia internacional forjan a diario una determinación, un rigor y una adaptabilidad inquebrantables que pongo directamente al servicio de mis proyectos.
+                        </span>
+                    </p>
+                    <span aria-hidden="true" class="font-serif text-5xl sm:text-6xl leading-none text-brand-blue/25 select-none absolute -bottom-7 right-0 sm:right-2">”</span>
+                </blockquote>
 
-                <div class="flex flex-wrap items-center gap-6 sm:gap-12 mt-8 sm:mt-10">
-                    <img src="ulima.png" alt="Universidad de Lima" class="h-12 sm:h-16 md:h-20 object-contain opacity-90 hover:opacity-100 transition-transform hover:scale-105">
-                    <img src="tcbdx.png" alt="Tech de Co Bordeaux" class="h-10 sm:h-14 md:h-16 object-contain opacity-90 hover:opacity-100 transition-transform hover:scale-105">
+                <div class="flex flex-wrap items-center gap-6 sm:gap-12 mt-9 sm:mt-11">
+                    <img src="ulima.png" alt="Universidad de Lima" class="h-12 sm:h-16 md:h-20 object-contain mix-blend-multiply opacity-90 hover:opacity-100 transition-transform hover:scale-105">
+                    <img src="tcbdx.png" alt="Tech de Co Bordeaux" class="h-10 sm:h-14 md:h-16 object-contain mix-blend-multiply opacity-90 hover:opacity-100 transition-transform hover:scale-105">
                 </div>
             </div>
 
-            <!-- Colonne Droite : Bento Grid -->
-            <div class="lg:col-span-5 w-full grid grid-cols-2 grid-rows-2 gap-3 sm:gap-4 h-[280px] sm:h-[400px] mt-8 lg:mt-0 relative">
-                <div class="rounded-2xl sm:rounded-3xl overflow-hidden shadow-md group">
-                    <img src="vicha.png" alt="Vicha" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <!-- Colonne Droite : Collage 3D en perspective (3 facettes, sans cadres) -->
+            <div class="lg:col-span-5 w-full collage-scene relative h-[360px] sm:h-[450px] lg:h-[490px] mt-6 lg:mt-0">
+                
+                <!-- Halo lumineux subtil en arrière-plan pour accentuer le relief -->
+                <div class="absolute inset-8 bg-gradient-to-tr from-brand-pin/15 via-brand-blue/15 to-brand-ochre/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                <!-- 1. L'aventurier (en haut à gauche, incliné vers la gauche, arrière-plan) -->
+                <div class="collage-item absolute top-2 left-1 sm:left-2 w-[50%] sm:w-[48%] aspect-[4/3] rounded-2xl overflow-hidden z-10 cursor-pointer" style="transform: rotate(-6deg);">
+                    <img src="vicha.png" alt="Aventurier" class="w-full h-full object-cover">
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/75 via-slate-900/20 to-transparent p-2.5 sm:p-3">
+                        <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold tracking-wide text-white/95">
+                            <i class="fa-solid fa-mountain-sun text-brand-ochre"></i>
+                            <span class="lang-fr">L'aventurier</span><span class="lang-en hidden">The Explorer</span><span class="lang-es hidden">El aventurero</span>
+                        </span>
+                    </div>
                 </div>
-                <div class="row-span-2 rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl group border-2 sm:border-4 border-white">
-                    <img src="IMG_4191.jpeg" alt="Mathiam Taylor" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+
+                <!-- 2. L'étudiant (à droite, plan principal, légère inclinaison droite) -->
+                <div class="collage-item absolute top-6 sm:top-8 right-1 sm:right-2 w-[58%] sm:w-[56%] h-[78%] sm:h-[80%] rounded-2xl overflow-hidden z-20 cursor-pointer" style="transform: rotate(3deg);">
+                    <img src="IMG_4191.jpeg" alt="Mathiam Taylor" class="w-full h-full object-cover object-top">
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/75 via-slate-900/20 to-transparent p-3 sm:p-4">
+                        <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-bold tracking-wide text-white/95">
+                            <i class="fa-solid fa-briefcase text-brand-blue"></i>
+                            <span class="lang-fr">L'étudiant</span><span class="lang-en hidden">The Student</span><span class="lang-es hidden">El estudiante</span>
+                        </span>
+                    </div>
                 </div>
-                <div class="rounded-2xl sm:rounded-3xl overflow-hidden shadow-md group">
-                    <img src="42.png" alt="Sport" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+
+                <!-- 3. Le sportif (en bas à gauche, chevauche le portrait au premier plan) -->
+                <div class="collage-item absolute bottom-2 sm:bottom-3 left-4 sm:left-6 w-[52%] sm:w-[50%] aspect-[4/3] rounded-2xl overflow-hidden z-30 cursor-pointer" style="transform: rotate(-3deg);">
+                    <img src="42.png" alt="Sportif" class="w-full h-full object-cover">
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/75 via-slate-900/20 to-transparent p-2.5 sm:p-3">
+                        <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold tracking-wide text-white/95">
+                            <i class="fa-solid fa-person-running text-brand-pin"></i>
+                            <span class="lang-fr">Le sportif</span><span class="lang-en hidden">The Athlete</span><span class="lang-es hidden">El deportista</span>
+                        </span>
+                    </div>
                 </div>
+
             </div>
 
         </div>
@@ -612,7 +658,7 @@
 
                 <!-- Crédit Agricole 2024 & 2025 -->
                 <div class="relative pl-8 sm:pl-10 md:pl-0 group">
-                    <span class="absolute left-[7px] md:-left-[29px] top-1.5 h-3 w-3 rounded-full bg-brand-blue shadow-[0_0_10px_rgba(59,130,246,0.5)] z-10 ring-4 ring-dark-base"></span>
+                    <span class="absolute left-[7px] md:-left-[29px] top-1.5 md:top-1.5 h-3 w-3 rounded-full bg-brand-blue shadow-[0_0_10px_rgba(59,130,246,0.5)] z-10 ring-4 ring-dark-base"></span>
                     <div class="block mb-3 md:absolute md:-left-44 md:top-1 text-[10px] sm:text-xs font-black uppercase tracking-widest text-brand-blue">
                         <span class="lang-fr">2024 & 2025 (2x1 mois)</span><span class="lang-en hidden">2024 & 2025 (2x1 mo)</span><span class="lang-es hidden">2024 y 2025 (2x1 mes)</span>
                     </div>
@@ -826,7 +872,7 @@
                 <!-- BUT TC Bordeaux -->
                 <div class="glass-card rounded-2xl flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:border-brand-blue/50 group">
                     <div class="w-full h-28 sm:h-32 flex items-center justify-center p-6 border-b border-dark-border/50">
-                        <img src="tcbdx.png" alt="IUT Bordeaux" class="max-w-full max-h-full object-contain bg-white px-4 py-2 rounded-lg group-hover:scale-105 transition-transform duration-500">
+                        <img src="tcbdx.png" alt="IUT Bordeaux" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-500">
                     </div>
                     <div class="p-5 sm:p-6 md:p-8 flex flex-col flex-grow">
                         <div class="mb-4 sm:mb-5">
@@ -906,9 +952,9 @@
                         </div>
 
                         <p class="text-[11px] sm:text-sm leading-relaxed text-slate-400">
-                            <span class="lang-fr">Compétiteur de badminton au niveau national (Stade Montois, évolution jusqu'en Nationale 2, ancien contrat participatif de sponsoring avec Adidas Badminton) et finisher d'un marathon. Le sport de haut niveau et les épreuves d'endurance ont forgé ma persévérance, mon ambition et ma rigueur au quotidien.</span>
-                            <span class="lang-en hidden">National-level badminton competitor (Stade Montois, competed up to Nationale 2, former co-sponsorship contract with Adidas Badminton) and marathon finisher. High-level sports and endurance racing have forged my perseverance, ambition, and daily discipline.</span>
-                            <span class="lang-es hidden">Competidor de bádminton a nivel nacional (Stade Montois, evolución hasta Nacional 2, antiguo contrato participativo de patrocinio con Adidas Badminton) y finisher de un maratón. El deporte de alto nivel y las pruebas de resistencia han forjado mi perseverancia, ambición y rigor diario.</span>
+                            <span class="lang-fr">Compétiteur de badminton au niveau national (Stade Montois, évolution jusqu'en Nationale 2, ancien contrat participatif de sponsoring avec Adidas Badminton) et finisher d'un marathon. Le sport en compétition et les épreuves d'endurance ont forgé ma persévérance, mon ambition et ma rigueur au quotidien.</span>
+                            <span class="lang-en hidden">National-level badminton competitor (Stade Montois, competed up to Nationale 2, former co-sponsorship contract with Adidas Badminton) and marathon finisher. Competitive sports and endurance racing have forged my perseverance, ambition, and daily discipline.</span>
+                            <span class="lang-es hidden">Competidor de bádminton a nivel nacional (Stade Montois, evolución hasta Nacional 2, antiguo contrato participativo de patrocinio con Adidas Badminton) y finisher de un maratón. El deporte de competición y las pruebas de resistencia han forjado mi perseverancia, ambición y rigor diario.</span>
                         </p>
                     </div>
                     <div class="w-full h-36 sm:h-48 border-t border-dark-border/50">
