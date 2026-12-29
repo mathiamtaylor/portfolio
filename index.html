@@ -68,17 +68,20 @@
         .menu-open .line-1 { transform: translateY(6px) rotate(45deg); }
         .menu-open .line-2 { opacity: 0; }
         .menu-open .line-3 { transform: translateY(-6px) rotate(-45deg); }
-        /* Perspective et relief pour le collage des 6 photos */
+
+        /* Perspective, superposition et relief pour le collage des 6 photos */
         .collage-scene { perspective: 1200px; }
         .collage-item {
-            position: relative;
-            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease, z-index 0s;
-            box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.3), 0 8px 16px -8px rgba(15, 23, 42, 0.18);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, filter 0.35s ease;
+            box-shadow: 0 18px 38px -12px rgba(15, 23, 42, 0.28), 0 6px 14px -6px rgba(15, 23, 42, 0.16);
+        }
+        .collage-scene:hover .collage-item:not(:hover) {
+            filter: brightness(0.95) saturate(0.92);
         }
         .collage-item:hover {
-            transform: translateY(-8px) scale(1.06) rotate(0deg) !important;
-            box-shadow: 0 32px 60px -12px rgba(15, 23, 42, 0.42);
-            z-index: 40 !important;
+            transform: translateY(-10px) scale(1.08) rotate(0deg) !important;
+            box-shadow: 0 32px 60px -12px rgba(15, 23, 42, 0.42), 0 0 0 2px rgba(16, 185, 129, 0.35);
+            z-index: 50 !important;
         }
     </style>
 </head>
@@ -228,46 +231,47 @@
                 
                 <!-- Halo lumineux subtil en arrière-plan pour accentuer le relief -->
                 <div class="absolute inset-4 bg-gradient-to-tr from-brand-pin/20 via-brand-blue/20 to-brand-ochre/20 rounded-full blur-3xl pointer-events-none"></div>
+            <!-- Colonne Droite : Collage 3D superposé des 6 photos (compact et éditorial) -->
+            <div class="lg:col-span-5 w-full collage-scene relative h-[390px] sm:h-[460px] lg:h-[490px] mt-4 lg:mt-0">
+                
+                <!-- Halo lumineux et éléments graphiques d'arrière-plan -->
+                <div class="absolute inset-4 bg-gradient-to-tr from-brand-pin/20 via-brand-blue/15 to-brand-ochre/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute inset-x-6 inset-y-8 rounded-[2.25rem] border border-slate-300/70 bg-white/40 backdrop-blur-[2px] -rotate-2 pointer-events-none"></div>
+                <div class="absolute inset-x-10 inset-y-4 rounded-[2.25rem] border border-dashed border-brand-pin/35 rotate-3 pointer-events-none"></div>
+                <span class="absolute -top-1 left-[22%] h-3 w-3 rounded-full bg-brand-pin/70 shadow-sm pointer-events-none"></span>
+                <span class="absolute top-[46%] -right-2 h-2.5 w-2.5 rounded-full bg-brand-blue/70 shadow-sm pointer-events-none"></span>
+                <span class="absolute bottom-2 left-[18%] h-3 w-3 rounded-full bg-brand-ochre/70 shadow-sm pointer-events-none"></span>
 
-                <div class="relative z-10 grid grid-cols-2 gap-3 sm:gap-4 items-start">
-                    
-                    <!-- Colonne 1 (légèrement décalée vers le bas pour le rythme visuel) -->
-                    <div class="flex flex-col gap-3 sm:gap-4 pt-4 sm:pt-6">
-                        <!-- 1. Voyage 1 -->
-                        <div class="collage-item aspect-[4/3] rounded-2xl overflow-hidden border-[3px] border-white bg-slate-200 z-10 cursor-pointer" style="transform: rotate(-3.5deg);">
-                            <img src="vicha.png" alt="Voyage" class="w-full h-full object-cover object-[50%_62%]">
-                        </div>
-
-                        <!-- 2. Corporate 2 -->
-                        <div class="collage-item aspect-[5/6] rounded-2xl overflow-hidden border-[3px] border-white bg-slate-200 z-20 cursor-pointer" style="transform: rotate(2.5deg);">
-                            <img src="micro.png" alt="Mathiam Taylor en contexte professionnel" class="w-full h-full object-cover object-center">
-                        </div>
-
-                        <!-- 3. Sport 1 -->
-                        <div class="collage-item aspect-[5/4] rounded-2xl overflow-hidden border-[3px] border-white bg-slate-200 z-30 cursor-pointer" style="transform: rotate(-2.5deg);">
-                            <img src="42.png" alt="Sport" class="w-full h-full object-cover object-[50%_20%]">
-                        </div>
-                    </div>
-
-                    <!-- Colonne 2 -->
-                    <div class="flex flex-col gap-3 sm:gap-4">
-                        <!-- 4. Corporate 1 (Portrait principal) -->
-                        <div class="collage-item aspect-[5/6] rounded-2xl overflow-hidden border-[3px] border-white bg-slate-200 z-20 cursor-pointer" style="transform: rotate(2.5deg);">
-                            <img src="IMG_4191.jpeg" alt="Mathiam Taylor" class="w-full h-full object-cover object-top">
-                        </div>
-
-                        <!-- 5. Voyage 2 -->
-                        <div class="collage-item aspect-[4/3] rounded-2xl overflow-hidden border-[3px] border-white bg-slate-200 z-10 cursor-pointer" style="transform: rotate(-2.5deg);">
-                            <img src="patagonie.jpeg" alt="Voyage en Patagonie" class="w-full h-full object-cover object-[50%_55%]">
-                        </div>
-
-                        <!-- 6. Sport 2 -->
-                        <div class="collage-item aspect-square rounded-2xl overflow-hidden border-[3px] border-white bg-slate-200 z-20 cursor-pointer" style="transform: rotate(3deg);">
-                            <img src="pau.jpeg" alt="Badminton en compétition" class="w-full h-full object-cover object-[50%_42%]">
-                        </div>
-                    </div>
-
+                <!-- 1. Voyage 1 (Haut gauche, arrière-plan) -->
+                <div class="collage-item absolute top-[4%] left-0 w-[41%] aspect-[4/3] rounded-2xl overflow-hidden border-[4px] border-white ring-1 ring-slate-900/5 bg-slate-200 z-10 cursor-pointer" style="transform: rotate(-6deg);">
+                    <img src="vicha.png" alt="Voyage" class="w-full h-full object-cover object-[40%_62%]">
                 </div>
+
+                <!-- 2. Corporate 1 (Portrait principal, pièce maîtresse haut centre) -->
+                <div class="collage-item absolute top-0 left-[29%] w-[42%] aspect-[4/5] rounded-2xl overflow-hidden border-[4px] border-white ring-1 ring-slate-900/5 bg-slate-200 z-30 cursor-pointer" style="transform: rotate(1.5deg);">
+                    <img src="IMG_4191.jpeg" alt="Mathiam Taylor" class="w-full h-full object-cover object-top">
+                </div>
+
+                <!-- 3. Voyage 2 (Haut droite) -->
+                <div class="collage-item absolute top-[7%] right-0 w-[41%] aspect-[4/3] rounded-2xl overflow-hidden border-[4px] border-white ring-1 ring-slate-900/5 bg-slate-200 z-20 cursor-pointer" style="transform: rotate(6deg);">
+                    <img src="patagonie.jpeg" alt="Voyage en Patagonie" class="w-full h-full object-cover object-[55%_55%]">
+                </div>
+
+                <!-- 4. Corporate 2 (Bas gauche, superposé sous Voyage 1) -->
+                <div class="collage-item absolute bottom-[6%] left-[1%] w-[41%] aspect-[4/5] rounded-2xl overflow-hidden border-[4px] border-white ring-1 ring-slate-900/5 bg-slate-200 z-20 cursor-pointer" style="transform: rotate(-4.5deg);">
+                    <img src="micro.png" alt="Mathiam Taylor en contexte professionnel" class="w-full h-full object-cover object-center">
+                </div>
+
+                <!-- 5. Sport 2 (Bas droite, badminton) -->
+                <div class="collage-item absolute bottom-[5%] right-0 w-[41%] aspect-[4/5] rounded-2xl overflow-hidden border-[4px] border-white ring-1 ring-slate-900/5 bg-slate-200 z-30 cursor-pointer" style="transform: rotate(4.5deg);">
+                    <img src="pau.jpeg" alt="Badminton en compétition" class="w-full h-full object-cover object-[55%_42%]">
+                </div>
+
+                <!-- 6. Sport 1 (Bas centre, premier plan qui relie le tout) -->
+                <div class="collage-item absolute bottom-0 left-[31%] w-[38%] aspect-[5/4] rounded-2xl overflow-hidden border-[4px] border-white ring-1 ring-slate-900/5 bg-slate-200 z-40 cursor-pointer" style="transform: rotate(2deg);">
+                    <img src="42.png" alt="Marathon" class="w-full h-full object-cover object-[50%_20%]">
+                </div>
+
             </div>
 
         </div>
